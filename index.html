@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalud · Tablas de bambú para cocinar con salud</title>
+<meta name="description" content="Tablas de bambú Kalud: mediana, grande o el set de dos. Envío gratis y 2 años de garantía.">
+<meta name="theme-color" content="#f7f0e6">
+<link rel="icon" href="logo-kalud.png" type="image/png">
+<!-- Fuentes opcionales: si no cargan, se usan las del sistema (Georgia / system-ui) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --crema:#f7f0e6; --marfil:#fffaf2; --vino:#7b2a37; --vino-osc:#5e1d28; --dorado:#c9a35b;
+  --hoja:#5b7a3a; --texto:#2b2220; --suave:#6b5b55; --linea:#eadfce;
+  --serif:"Fraunces","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Nunito","Jost",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --sombra:0 10px 30px rgba(86,52,40,.12); --sombra-s:0 4px 14px rgba(86,52,40,.10);
+  --r:22px;
+  --vino-suave:#f3e4df; --hoja-suave:#e7eee0; --crema-2:#f4eadc;
+  --fiber:url("textura-bambu.svg");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--texto);
+  background-color:var(--crema);
+  background-image:var(--fiber);
+  background-size:220px 220px;
+  -webkit-font-smoothing:antialiased}
+body.has-bar{padding-bottom:84px}
+[hidden]{display:none!important}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;color:var(--texto)}
+p{margin:0}
+a{color:var(--vino)}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:3px solid var(--vino);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section[id]{scroll-margin-top:76px}
+
+/* Barra superior y encabezado */
+.topbar{background:var(--vino-osc);color:#fbf1e2;text-align:center;font-size:14px;font-weight:700;letter-spacing:.04em;padding:8px 12px}
+.topbar span{color:var(--dorado);margin:0 6px}
+.header{position:sticky;top:0;z-index:30;background:rgba(247,240,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.brand{display:flex;align-items:center;min-height:44px}
+.brand img{height:52px;width:auto}
+.nav{display:none;gap:26px;font-weight:700}
+.nav a{text-decoration:none;color:var(--texto);padding:10px 2px}
+.nav a:hover{color:var(--vino)}
+.cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;
+  border:1.5px solid var(--vino);background:var(--marfil);color:var(--vino);cursor:pointer;transition:transform .15s}
+.cart-btn:hover{background:#fff}
+.cart-btn svg{width:24px;height:24px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--vino);color:#fff;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--crema)}
+.badge[hidden]{display:none}
+.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:999px;border:2px solid transparent;
+  font:800 17px/1.2 var(--sans);cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--vino);color:#fff;box-shadow:0 6px 16px rgba(123,42,55,.28)}
+.btn-primary:hover{background:var(--vino-osc)}
+.btn-primary.ok{background:var(--hoja);box-shadow:0 6px 16px rgba(91,122,58,.28)}
+.btn-ghost{background:transparent;color:var(--vino);border-color:var(--vino)}
+.btn-ghost:hover{background:rgba(123,42,55,.07)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+
+/* Títulos de sección */
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--vino)}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 34px}
+.sec-head h2{font-size:clamp(28px,5.5vw,42px);margin-top:6px}
+.sec-head p{color:var(--suave);margin-top:12px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;color:var(--dorado)}
+.orn::before,.orn::after{content:"";width:46px;height:1.5px;background:currentColor;opacity:.7}
+.orn i{width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
+section{padding:56px 0}
+
+/* Hero */
+.hero{padding:26px 0 44px}
+.hero .wrap{display:grid;gap:26px}
+.hero-img{position:relative;justify-self:center;width:100%;max-width:460px}
+.hero-img .frame{border-radius:200px 200px 28px 28px;overflow:hidden;aspect-ratio:7/8.6;background:#d9b98d;
+  box-shadow:var(--sombra),0 0 0 6px var(--marfil),0 0 0 7.5px var(--dorado)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.bubble{position:absolute;background:var(--marfil);color:var(--texto);font-weight:800;font-size:15px;line-height:1.3;
+  padding:11px 16px;border-radius:18px;box-shadow:var(--sombra);border:1.5px solid var(--linea);max-width:190px}
+.bubble::after{content:"";position:absolute;width:16px;height:16px;background:var(--marfil);transform:rotate(45deg);
+  border-right:1.5px solid var(--linea);border-bottom:1.5px solid var(--linea)}
+.hero-img .bubble{right:-6px;top:15%}
+.hero-img .bubble::after{left:26px;bottom:-9px}
+.hero-copy{text-align:center}
+.hero h1{font-size:clamp(36px,9.5vw,60px);letter-spacing:-.01em;margin:8px 0 14px}
+.hero h1 em{font-style:italic;color:var(--vino)}
+.hero .lead{font-size:18px;color:var(--suave);max-width:520px;margin:0 auto}
+.hero .lead strong{color:var(--texto)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;margin:0;padding:0}
+.chips li{background:var(--marfil);border:1px solid var(--linea);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--suave)}
+.chips li b{color:var(--hoja)}
+
+/* Tienda */
+.shop{/* fondo: skin-wine */}
+.grid{display:grid;gap:24px;max-width:520px;margin:0 auto}
+.card{position:relative;background:var(--marfil);border-radius:var(--r);box-shadow:var(--sombra-s);border:1px solid var(--linea);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{background:var(--marfil);line-height:0;overflow:hidden}
+.card .ph img{width:100%;height:auto;display:block;aspect-ratio:1097/1200;object-fit:contain}
+.card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:26px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .now{font-family:var(--serif);font-weight:700;font-size:38px;color:var(--vino);line-height:1}
+.price .old{font-size:20px;color:var(--suave);text-decoration:line-through}
+.price .save{background:var(--vino);color:#fff;border-radius:999px;font-size:14px;font-weight:800;padding:4px 12px;align-self:center}
+.price .save{letter-spacing:.02em}
+.card.featured .save-xl{background:var(--dorado);color:#2b1c08;font-size:15px;padding:5px 14px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.line .u .old{text-decoration:line-through;color:var(--suave);font-weight:700}
+.lsave{color:var(--hoja);font-weight:800;font-size:14px;margin-top:2px}
+
+.card .uso{color:var(--suave)}
+.ship{display:inline-flex;align-items:center;gap:6px;color:var(--hoja);font-weight:800;font-size:15px}
+.ship svg{width:18px;height:18px}
+.buy{margin-top:auto;display:flex;gap:12px;align-items:stretch;padding-top:6px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--linea);border-radius:999px;background:#fff;overflow:hidden;flex:none}
+.qty button{width:44px;height:48px;border:0;background:transparent;font-size:22px;font-weight:800;color:var(--vino);cursor:pointer}
+.qty button:hover{background:rgba(123,42,55,.07)}
+.qty input{width:42px;height:48px;border:0;text-align:center;font:800 17px var(--sans);color:var(--texto);background:transparent;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.buy .btn{flex:1;padding:12px 14px}
+.card.featured{border:2px solid var(--vino);box-shadow:0 14px 36px rgba(123,42,55,.2)}
+.ribbon{display:block;text-align:center;background:var(--dorado);color:#3a2a10;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:0}
+
+/* Cuál tabla necesito */
+.which{/* fondo: skin-leaf; padding unificado */}
+.cmp{display:grid;gap:18px;max-width:960px;margin:0 auto}
+.cmp-card{background:var(--marfil);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra-s);overflow:hidden}
+.cmp-card header{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--linea)}
+.cmp-ico{flex:none;width:52px;height:52px;border-radius:14px;background:var(--crema);color:var(--vino);display:flex;align-items:center;justify-content:center}
+.cmp-ico svg{width:30px;height:30px}
+.cmp-card h3{font-size:24px}
+.cmp-card header span{display:block;font-size:14px;color:var(--suave);font-weight:700}
+.cmp-card .in{padding:16px 20px 20px}
+.cmp-card h4{margin:14px 0 6px;font:800 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--vino)}
+.cmp-card h4:first-child{margin-top:0}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:30px}
+.ticks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--hoja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.both{max-width:960px;margin:22px auto 0;background:linear-gradient(135deg,var(--vino),var(--vino-osc));color:#fbf1e2;border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+.both .ph{background:var(--marfil);line-height:0;flex:none}
+.both .ph img{width:100%;height:auto;display:block}
+.both .tx{padding:24px 22px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.both h3{color:#fff;font-size:28px}
+.both p{color:#f3e4d4}
+.both .btn-primary{background:var(--dorado);color:#2b1c08;box-shadow:0 6px 16px rgba(0,0,0,.25);width:100%}
+.both .btn-primary:hover{background:#d8b36c}
+.both .btn-primary.ok{background:#8fb25f;color:#1b2a0c}
+
+/* Por qué bambú */
+.why{background:linear-gradient(160deg,#8a3140 0%,var(--vino) 42%,var(--vino-osc) 100%);color:#fbf1e2;position:relative;overflow:hidden}
+.why::before{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;border:1.5px solid rgba(201,163,91,.4)}
+.why .wrap{display:grid;gap:30px;position:relative}
+.why .sec-head h2,.why h3{color:#fff}
+.why .sec-head p{color:#ecd7c4}
+.why .eyebrow{color:var(--dorado)}
+.why-img{position:relative;justify-self:center;width:100%;max-width:340px}
+.why-img .frame{border-radius:26px;overflow:hidden;aspect-ratio:3/3.6;box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 4px rgba(201,163,91,.7);background:#7a5a3f}
+.why-img img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.why-img .bubble{right:-6px;top:12px;max-width:210px;font-size:16px;color:var(--texto)}
+.why-img .bubble::after{left:30px;bottom:-9px}
+.benefits{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.benefits li{display:flex;gap:16px;background:rgba(255,250,242,.09);border:1px solid rgba(255,250,242,.18);border-radius:18px;padding:16px 18px}
+.benefits .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--crema);display:flex;align-items:center;justify-content:center;color:var(--vino)}
+.benefits .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.benefits h3{font-size:21px;margin-bottom:2px}
+.benefits p{color:#ecd7c4;font-size:16px}
+
+/* Video */
+.video{text-align:center}
+.phone{width:min(100%,340px);margin:0 auto;border-radius:30px;padding:8px;background:var(--marfil);box-shadow:var(--sombra),0 0 0 1.5px var(--dorado)}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:24px;background:#2b2220;object-fit:cover}
+.video .nota{margin-top:14px;font-size:15px;color:var(--suave)}
+
+/* Pasos */
+.steps ol{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;gap:18px;counter-reset:s}
+.steps li{position:relative;display:flex;gap:18px;background:var(--marfil);border:1px solid var(--linea);border-radius:20px;padding:18px 20px;box-shadow:var(--sombra-s)}
+.steps .n{flex:none;width:48px;height:48px;border-radius:50%;background:var(--vino);color:#fff;font:700 24px var(--serif);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--marfil),0 0 0 5.5px var(--dorado)}
+.steps h3{font-size:21px;margin-bottom:2px}
+.steps p{color:var(--suave);font-size:16px}
+
+/* FAQ */
+.faq-list{max-width:720px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--marfil);border:1px solid var(--linea);border-radius:18px;box-shadow:var(--sombra-s)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:14px 20px;font-weight:800;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:rgba(123,42,55,.1);color:var(--vino);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+details[open] summary::after{content:"–"}
+details .ans{padding:0 20px 18px;color:var(--suave)}
+
+/* Contacto y pie */
+.contact{text-align:center}
+.contact .box{max-width:620px;margin:0 auto;background:var(--marfil);border:1px solid var(--linea);border-radius:28px;box-shadow:var(--sombra);padding:34px 22px}
+.contact h2{font-size:clamp(26px,5vw,36px);margin-bottom:8px}
+.contact .mail{display:block;font-weight:800;font-size:19px;margin:10px 0 20px;word-break:break-word}
+footer{background:#2b2220;color:#e9dccb;padding:36px 0 30px;text-align:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-bottom:16px}
+footer a{color:#e9dccb;text-decoration:none;padding:12px 4px;display:inline-block}
+footer a:hover{color:var(--dorado);text-decoration:underline}
+footer small{color:#bfae9b;font-size:14px}
+
+
+/* Fondos de sección, textura y ritmo visual */
+.skin-cream{background-color:var(--crema);background-image:radial-gradient(900px 420px at 92% -8%,rgba(201,163,91,.2),transparent 62%),radial-gradient(700px 380px at 0% 100%,rgba(91,122,58,.08),transparent 58%),var(--fiber);background-size:auto,auto,220px 220px}
+.skin-wine{background-color:var(--vino-suave);background-image:radial-gradient(820px 400px at 100% 0%,rgba(123,42,55,.11),transparent 58%),radial-gradient(600px 300px at 0% 100%,rgba(201,163,91,.12),transparent 55%),var(--fiber);background-size:auto,auto,220px 220px}
+.skin-leaf{background-color:var(--hoja-suave);background-image:radial-gradient(820px 400px at 0% 100%,rgba(91,122,58,.14),transparent 58%),radial-gradient(600px 280px at 100% 0%,rgba(201,163,91,.1),transparent 55%),var(--fiber);background-size:auto,auto,220px 220px}
+.wave{line-height:0;position:relative;z-index:3;margin:0;pointer-events:none}
+.wave svg{display:block;width:100%;height:72px}
+.rama{position:absolute;pointer-events:none;z-index:0;width:150px;height:auto;opacity:.15}
+.rama-l{left:-28px;top:36px;transform:rotate(-8deg)}
+.rama-r{right:-36px;bottom:48px;transform:scaleX(-1) rotate(-6deg)}
+.rama-gold{opacity:.18;filter:invert(1) sepia(.6) saturate(.6) hue-rotate(5deg) brightness(1.5)}
+section.deco,section.hero,section.why,section.contact{position:relative}
+section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.life{position:relative;z-index:1}
+.life{display:grid;gap:12px;margin:0 auto 36px;max-width:1120px}
+.life figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--sombra-s);background:#efe3d0;aspect-ratio:16/10}
+.life img{width:100%;height:100%;object-fit:cover}
+.contact-shot{margin:0 auto 26px;max-width:620px;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:16/9;background:#efe3d0}
+.contact-shot img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+@media (min-width:700px){
+  .life{grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:44px}
+  .life figure{aspect-ratio:4/3}
+  .rama{width:190px}
+  .contact .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center;max-width:960px}
+  .contact{text-align:left}
+  .contact-shot{margin:0;max-width:none;aspect-ratio:4/3}
+  .contact .box{margin:0;width:100%;text-align:center}
+}
+
+/* Carrito (cajón) */
+.overlay{position:fixed;inset:0;background:rgba(43,34,32,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:60}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(100%,440px);background:var(--crema);z-index:70;display:flex;flex-direction:column;
+  transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility .3s;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+.drawer.open{transform:none;visibility:visible}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--linea);background:var(--marfil)}
+.d-head h2{font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:28px;line-height:1;color:var(--texto);cursor:pointer}
+.x:hover{background:rgba(0,0,0,.06)}
+.d-view{display:flex;flex-direction:column;flex:1;min-height:0}
+.d-view[hidden]{display:none}
+.d-scroll{flex:1;overflow:auto;padding:16px 18px}
+.d-foot{padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);background:var(--marfil);display:grid;gap:8px}
+.line{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.line:first-child{padding-top:0}
+.line img{width:72px;height:72px;border-radius:14px;object-fit:contain;background:var(--marfil)}
+.line h3{font:800 17px/1.25 var(--sans)}
+.line .u{color:var(--suave);font-size:15px}
+.line .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.line .qty button{width:40px;height:44px}
+.line .qty input{width:38px;height:44px}
+.line .lt{font-weight:800;color:var(--vino);font-size:18px}
+.rm{background:none;border:0;color:var(--suave);text-decoration:underline;font:700 15px var(--sans);cursor:pointer;min-height:44px;padding:0 6px}
+.rm:hover{color:var(--vino)}
+.tot{display:flex;justify-content:space-between;font-size:16px}
+.tot.big{font-size:21px;font-weight:800;border-top:1px dashed var(--dorado);padding-top:10px;margin-top:4px}
+.tot .g{color:var(--hoja);font-weight:800}
+.tot .s{color:var(--hoja)}
+.empty{text-align:center;color:var(--suave);padding:40px 10px}
+.empty p{margin-bottom:18px}
+.form{display:grid;gap:12px}
+.fld label{display:block;font-weight:800;font-size:15px;margin-bottom:4px}
+.fld input{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid #d9ccb8;background:#fff;font:600 16px var(--sans);color:var(--texto)}
+.fld input:focus{outline:3px solid rgba(123,42,55,.35);border-color:var(--vino)}
+.fld2{display:grid;grid-template-columns:1fr 84px 110px;gap:10px}
+.aviso{background:rgba(201,163,91,.18);border:1px solid rgba(201,163,91,.6);border-radius:14px;padding:12px 14px;font-size:15px}
+.test{background:#fff3cd;border:1px solid #e3c766;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;color:#5b4608}
+.done{text-align:center;padding:36px 10px}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--hoja);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.done h3{font-size:26px;margin-bottom:10px}
+.done p{color:var(--suave);margin-bottom:12px}
+
+/* Barra inferior móvil */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,240,230,.96);
+  border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(86,52,40,.12);transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .btn{width:100%}
+
+/* Tablet y escritorio */
+@media (min-width:700px){
+  .cmp{grid-template-columns:1fr 1fr}
+  .both{flex-direction:row;align-items:center}
+  .both .ph{flex:0 0 46%;max-width:46%}
+  .both .tx{padding:34px;justify-content:center;flex:1}
+  .both .btn-primary{width:auto}
+}
+@media (min-width:900px){
+  body{font-size:18px}
+  body.has-bar{padding-bottom:0}
+  .bar{display:none}
+  .nav{display:flex}
+  .brand img{height:58px}
+  section{padding:84px 0}
+  .hero{padding:48px 0 70px}
+  .hero .wrap{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
+  .hero-img{order:2;max-width:500px}
+  .hero-copy{text-align:left}
+  .hero .lead{margin:0}
+  .cta-row,.chips{justify-content:flex-start}
+  .grid{grid-template-columns:repeat(3,1fr);max-width:none;gap:26px}
+  .card.featured{transform:translateY(-10px)}
+  .why .wrap{grid-template-columns:.8fr 1.2fr;align-items:center;gap:60px}
+  .why .sec-head{text-align:left;margin-left:0}
+  .why .orn{justify-content:flex-start}
+  .why-img{max-width:400px}
+}
+@media (max-width:380px){
+  .fld2{grid-template-columns:1fr 1fr}.fld2 .zip{grid-column:1/-1}
+  .buy{flex-wrap:wrap}.buy .btn{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- TODO: conexión de pago/pedido pendiente: decisión de Katerine (el formulario del carrito NO envía ni cobra nada todavía) -->
+<noscript><p style="margin:0;padding:12px;background:#fff3cd;text-align:center">Activa JavaScript para usar el carrito.</p></noscript>
+
+<div class="topbar" role="note">Envío gratis <span aria-hidden="true">·</span> 2 años de garantía</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Kalud, inicio"><img src="logo-kalud.png" alt="Kalud, salud desde tu cocina" width="420" height="346"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#tienda">Tienda</a><a href="#por-que-bambu">Por qué bambú</a><a href="#video">Video</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-label="Abrir carrito, 0 productos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.4 8H6.2"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+      <span class="badge" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- 2. HERO -->
+<section class="hero skin-cream deco" aria-labelledby="h-hero">
+  <img class="rama rama-l" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <img class="rama rama-r" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <div class="hero-img">
+      <div class="frame"><img src="tablon-chef.jpg" width="720" height="1280" alt="El Tablón de Kalud, una tabla de bambú sonriente con cuerpo musculoso, picando un pepino en la cocina" fetchpriority="high"></div>
+      <div class="bubble" aria-hidden="true">¡Hoy se corta con salud!</div>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">Tablas de bambú Kalud</span>
+      <h1 id="h-hero">Cocina con salud. <em>Corta con bambú.</em></h1>
+      <p class="lead">Tu tabla de plástico suelta partículas en tu comida. <strong>El bambú no.</strong> Elige la tuya y cocina con más tranquilidad.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tienda">Ver las tablas</a>
+        <a class="btn btn-ghost" href="#video">Míralo en acción</a>
+      </div>
+      <ul class="chips" aria-label="Beneficios">
+        <li><b>Envío gratis</b></li><li>2 años de garantía</li><li>Entrega en 5 a 10 días hábiles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--crema);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="var(--vino-suave)" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+
+<!-- 3. TIENDA -->
+<section class="shop skin-wine deco" id="tienda" aria-labelledby="h-tienda">
+  <img class="rama rama-r" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">La tienda</span>
+      <h2 id="h-tienda">Elige tu tabla</h2>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="grid" id="productGrid">
+
+      <article class="card" data-id="pequena">
+        <div class="ph"><img src="tabla-mediana.jpg" width="1097" height="1200" alt="Tabla de bambú mediana Kalud, con logo Kalud" loading="lazy"></div>
+        <div class="body">
+          <h3>Tabla mediana</h3>
+          <div class="price"><span class="now">$65</span><span class="old" aria-label="Precio anterior $100">$100</span><span class="save">Ahorras $35</span></div>
+          <p class="uso">Para frutas, verduras y el día a día.</p>
+          <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Cantidad de Tabla mediana">
+              <button type="button" data-q="-1" aria-label="Menos">−</button>
+              <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Cantidad">
+              <button type="button" data-q="1" aria-label="Más">+</button>
+            </div>
+            <button class="btn btn-primary add" type="button">Agregar al carrito</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="grande">
+        <div class="ph"><img src="tabla-grande.jpg" width="1097" height="1200" alt="Tabla de bambú grande Kalud, con logo Kalud" loading="lazy"></div>
+        <div class="body">
+          <h3>Tabla grande</h3>
+          <div class="price"><span class="now">$85</span><span class="old" aria-label="Precio anterior $150">$150</span><span class="save">Ahorras $65</span></div>
+          <p class="uso">Para carnes, pollo y cocinar en familia.</p>
+          <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Cantidad de Tabla grande">
+              <button type="button" data-q="-1" aria-label="Menos">−</button>
+              <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Cantidad">
+              <button type="button" data-q="1" aria-label="Más">+</button>
+            </div>
+            <button class="btn btn-primary add" type="button">Agregar al carrito</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card featured" data-id="set">
+        <span class="ribbon">La más conveniente</span>
+        <div class="ph"><img src="set-dos-tablas.jpg" width="1097" height="1200" alt="Set de dos tablas de bambú Kalud, mediana y grande, con logo Kalud" loading="lazy"></div>
+        <div class="body">
+          <h3>Set de 2 tablas</h3>
+          <div class="price"><span class="now">$120</span><span class="old" aria-label="Precio anterior $250">$250</span><span class="save save-xl">Ahorras $130</span></div>
+          <p class="uso">Mediana + grande: una para cada cosa.</p>
+          <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Cantidad de Set de 2 tablas">
+              <button type="button" data-q="-1" aria-label="Menos">−</button>
+              <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Cantidad">
+              <button type="button" data-q="1" aria-label="Más">+</button>
+            </div>
+            <button class="btn btn-primary add" type="button">Agregar al carrito</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--vino-suave);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="var(--hoja-suave)" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+
+<!-- ¿Cuál tabla necesito? -->
+<section class="which skin-leaf deco" id="cual-tabla" aria-labelledby="h-cual">
+  <img class="rama rama-l" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Para decidir fácil</span>
+      <h2 id="h-cual">¿Cuál tabla necesito?</h2>
+      <p>Cada una tiene su uso y su diferencia. Mira cuál va con tu cocina.</p>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="cmp">
+      <article class="cmp-card">
+        <header>
+          <span class="cmp-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="20" height="18" rx="3"/><path d="M10 11v10"/></svg></span>
+          <div><h3>Tabla mediana</h3><span>Para el día a día</span></div>
+        </header>
+        <div class="in">
+          <h4>Ideal para</h4>
+          <ul class="ticks"><li>Frutas, verduras y hierbas</li><li>Cortes rápidos y alimentos del día a día</li></ul>
+          <h4>Lo que la distingue</h4>
+          <ul class="ticks"><li>Fácil de guardar</li><li>Con agarradera</li></ul>
+        </div>
+      </article>
+      <article class="cmp-card">
+        <header>
+          <span class="cmp-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="M7 22h18"/></svg></span>
+          <div><h3>Tabla grande</h3><span>Para cocinar en familia</span></div>
+        </header>
+        <div class="in">
+          <h4>Ideal para</h4>
+          <ul class="ticks"><li>Carnes, pollo y pescado</li><li>Cocinar en familia</li></ul>
+          <h4>Lo que la distingue</h4>
+          <ul class="ticks"><li>Superficie amplia</li><li>Canal para recoger jugos</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="both">
+      <div class="ph"><img src="set-dos-tablas.jpg" width="1097" height="1200" alt="Set de dos tablas de bambú Kalud, mediana y grande, con logo Kalud" loading="lazy"></div>
+      <div class="tx">
+        <h3>Lo más conveniente: llevar las dos</h3>
+        <p>Una para los crudos de origen animal y otra para las frutas y verduras. Así hay menos mezcla de sabores y mejor higiene.</p>
+        <button class="btn btn-primary" type="button" id="bothBtn">Llevar las dos · $120 (ahorras $130)</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--hoja-suave);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="#8a3140" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+
+<!-- 5. POR QUÉ BAMBÚ -->
+<section class="why" id="por-que-bambu" aria-labelledby="h-why">
+  <img class="rama rama-r rama-gold" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <div class="why-img">
+      <div class="frame"><img src="tablon-saludo.jpg" width="720" height="1280" alt="El Tablón de Kalud con delantal y toalla, saludando con una sonrisa" loading="lazy"></div>
+      <div class="bubble">¡Con bambú, mi pepino y yo dormimos tranquilos!</div>
+    </div>
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow">Por qué bambú</span>
+        <h2 id="h-why">Tu comida merece una mejor tabla</h2>
+        <div class="orn" aria-hidden="true"><i></i></div>
+      </div>
+      <ul class="benefits">
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/><path d="M10 7.5h4M10.5 7.5v2.2L9 12v4.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V12l-1.5-2.3V7.5"/></svg></span>
+          <div><h3>Sin plástico</h3><p>No suelta pedacitos de plástico en tu comida.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2"/></svg></span>
+          <div><h3>Menos humedad, seca rápido</h3><p>Absorbe poca agua y se seca rápido después de lavarla.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <div><h3>Más higiene</h3><p>No guarda bacterias en los rayones.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg></span>
+          <div><h3>Cuida el filo</h3><p>Es más amable con el filo de tu cuchillo.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--vino-osc);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="var(--crema)" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+
+<!-- 6. VIDEO -->
+<section class="video skin-cream deco" id="video" aria-labelledby="h-video">
+  <img class="rama rama-l" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">En movimiento</span>
+      <h2 id="h-video">Míralo en acción</h2>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="phone">
+      <video controls preload="metadata" playsinline poster="poster-video.jpg" aria-label="Video: el Tablón de Kalud explica por qué cambiar tu tabla de plástico por bambú">
+        <source src="kalud-tabla-bambu.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </div>
+    <p class="nota">45 segundos. Con sonido y subtítulos.</p>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--crema);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="var(--vino-suave)" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+
+<!-- 7. PEDIDO EN 4 PASOS -->
+<section class="steps skin-wine deco" id="pedido" aria-labelledby="h-steps">
+  <img class="rama rama-r" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Así de fácil</span>
+      <h2 id="h-steps">Tu pedido en 4 pasos</h2>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+    <ol>
+      <li><span class="n" aria-hidden="true">1</span><div><h3>Haz tu pedido</h3><p>Haz tu pedido y paga seguro.</p></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><h3>Revisa tu correo</h3><p>Te llega un correo a nombre de Royal One, por DocuSign, para activar tu garantía y confirmar tu envío.</p></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><h3>Activa tu garantía</h3><p>Fírmala desde tu celular. Toma menos de un minuto.</p></div></li>
+      <li><span class="n" aria-hidden="true">4</span><div><h3>Recibe tu tabla</h3><p>Llega en 5 a 10 días hábiles, con número de rastreo.</p></div></li>
+    </ol>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--vino-suave);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="var(--hoja-suave)" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+
+<!-- 8. FAQ -->
+<section class="faq skin-leaf deco" id="preguntas" aria-labelledby="h-faq">
+  <img class="rama rama-l" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Dudas comunes</span>
+      <h2 id="h-faq">Preguntas frecuentes</h2>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="faq-list">
+      <details><summary>¿El envío tiene costo?</summary><div class="ans">No. El envío es gratis.</div></details>
+      <details><summary>¿Qué garantía tienen las tablas?</summary><div class="ans">Tienen 2 años de garantía. La activas firmándola desde tu celular; toma menos de un minuto.</div></details>
+      <details><summary>¿Cuánto tarda en llegar mi pedido?</summary><div class="ans">Entre 5 y 10 días hábiles, y recibes un número de rastreo.</div></details>
+      <details><summary>¿Qué correo me va a llegar?</summary><div class="ans">Te llega un correo por DocuSign para activar tu garantía y confirmar tu envío. Lo explicamos en el paso 2 de «Tu pedido en 4 pasos».</div></details>
+      <details><summary>¿Cómo los contacto?</summary><div class="ans">Escríbenos a <a href="mailto:kaludsalud@gmail.com">kaludsalud@gmail.com</a>.</div></details>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--hoja-suave);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="var(--crema)" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+
+<!-- 9. CONTACTO -->
+<section class="contact skin-cream deco" id="contacto" aria-labelledby="h-contacto">
+  <img class="rama rama-r" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
+  <div class="wrap">
+    <figure class="contact-shot"><img src="atmosfera-set.jpg" width="1152" height="784" alt="Las dos tablas de bambú Kalud, la mediana y la grande" loading="lazy"></figure>
+    <div class="box">
+      <h2 id="h-contacto">¿Tienes alguna pregunta?</h2>
+      <p>Con gusto te ayudamos.</p>
+      <a class="mail" href="mailto:kaludsalud@gmail.com">kaludsalud@gmail.com</a>
+      <a class="btn btn-primary" href="mailto:kaludsalud@gmail.com">Escríbenos un correo</a>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background-color:var(--crema);background-image:var(--fiber);background-size:220px 220px" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <path fill="#2b2220" d="M0 24c180 48 360-20 540 8 180 28 300 60 480 8 120-34 240-20 420 10v30H0z"/>
+  </svg>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <!-- TODO: páginas de políticas sin contenido todavía (Envío, Garantía, Cancelaciones y devoluciones, Pagos, Privacidad). Redactar con Katerine antes de publicar. -->
+    <nav aria-label="Información">
+      <a href="#envio">Envío</a><a href="#garantia">Garantía</a><a href="#cancelaciones-y-devoluciones">Cancelaciones y devoluciones</a><a href="#pagos">Pagos</a><a href="#privacidad">Privacidad</a>
+    </nav>
+    <small>© Kalud · Cocina saludable</small>
+  </div>
+</footer>
+
+<!-- Barra inferior móvil -->
+<div class="bar" id="bar"><button class="btn btn-primary" type="button" id="barBtn">Ver carrito</button></div>
+
+<!-- Carrito -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="d-head"><h2 id="drawerTitle" tabindex="-1">Tu carrito</h2><button class="x" type="button" id="closeBtn" aria-label="Cerrar carrito">×</button></div>
+
+  <div class="d-view" id="vCart">
+    <div class="d-scroll" id="lines"></div>
+    <div class="d-foot" id="cartFoot">
+      <div class="tot"><span>Subtotal</span><span id="tSub">$0</span></div>
+      <div class="tot" id="rowSave" hidden><span>Ahorras</span><span class="s" id="tSave">$0</span></div>
+      <div class="tot"><span>Envío</span><span class="g">gratis</span></div>
+      <div class="tot big"><span>Total</span><span id="tTot">$0</span></div>
+      <button class="btn btn-primary btn-block" type="button" id="goCheckout">Continuar con mi pedido</button>
+    </div>
+  </div>
+
+  <div class="d-view" id="vForm" hidden>
+    <!-- TODO: conexión de pago/pedido pendiente: decisión de Katerine -->
+    <form class="d-view" id="orderForm" novalidate>
+      <div class="d-scroll form">
+        <button class="rm" type="button" id="backCart" style="justify-self:start">← Volver al carrito</button>
+        <h3 style="font-size:24px">Tus datos</h3>
+        <div class="test">Modo de prueba: por ahora este formulario no envía ni cobra nada.</div>
+        <div class="fld"><label for="f-nombre">Nombre completo</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+        <div class="fld"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required minlength="7"></div>
+        <div class="fld"><label for="f-dir">Dirección</label><input id="f-dir" name="direccion" autocomplete="street-address" required></div>
+        <div class="fld2">
+          <div class="fld"><label for="f-ciudad">Ciudad</label><input id="f-ciudad" name="ciudad" autocomplete="address-level2" required></div>
+          <div class="fld"><label for="f-estado">Estado</label><input id="f-estado" name="estado" autocomplete="address-level1" required maxlength="20"></div>
+          <div class="fld zip"><label for="f-zip">ZIP</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10"></div>
+        </div>
+        <div class="fld"><label for="f-correo">Correo electrónico</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></div>
+        <p class="aviso">Siguiente paso: después de tu pedido te llegará un correo por DocuSign para activar tu garantía. Revísalo desde tu celular.</p>
+      </div>
+      <div class="d-foot">
+        <div class="tot big"><span>Total</span><span id="fTot">$0</span></div>
+        <button class="btn btn-primary btn-block" type="submit">Confirmar pedido</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="d-view" id="vDone" hidden>
+    <div class="d-scroll done">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h3 id="doneTitle" tabindex="-1">Pedido recibido (modo de prueba)</h3>
+      <p>Gracias. Esto es solo una prueba: todavía no se envió ni se cobró nada.</p>
+      <button class="btn btn-ghost" type="button" id="doneClose">Seguir viendo la tienda</button>
+    </div>
+  </div>
+</aside>
+
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var PRODUCTS = {
+    pequena: { id: 'pequena', name: 'Tabla mediana', price: 65, old: 100, img: 'tabla-mediana.jpg' },
+    grande:  { id: 'grande',  name: 'Tabla grande',  price: 85, old: 150, img: 'tabla-grande.jpg' },
+    set:     { id: 'set',     name: 'Set de 2 tablas (mediana + grande)', price: 120, old: 250, img: 'set-dos-tablas.jpg' }
+  };
+  var KEY = 'kalud_cart_v1';
+  var MAX = 99;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var money = function (n) { return '$' + (Math.round(n * 100) / 100).toString(); };
+  var clamp = function (v) { v = parseInt(v, 10); if (isNaN(v) || v < 1) v = 1; return v > MAX ? MAX : v; };
+
+  var cart = load();
+  function load() {
+    var out = {};
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.keys(PRODUCTS).forEach(function (id) {
+        if (raw && raw[id]) out[id] = clamp(raw[id]);
+      });
+    } catch (e) { out = {}; }
+    return out;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* sin almacenamiento: el carrito vive solo en esta visita */ } }
+  function count() { return Object.keys(cart).reduce(function (a, id) { return a + cart[id]; }, 0); }
+  function subtotal() { return Object.keys(cart).reduce(function (a, id) { return a + PRODUCTS[id].price * cart[id]; }, 0); }
+  function savings() { return Object.keys(cart).reduce(function (a, id) { return a + (PRODUCTS[id].old - PRODUCTS[id].price) * cart[id]; }, 0); }
+  function announce(t) { var l = $('#live'); l.textContent = ''; setTimeout(function () { l.textContent = t; }, 30); }
+
+  function add(id, q) {
+    cart[id] = clamp((cart[id] || 0) + q);
+    save(); render();
+    var b = $('#cartCount'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    announce('Agregado al carrito: ' + q + ' × ' + PRODUCTS[id].name + '. Total ' + money(subtotal()) + '.');
+  }
+  function setQty(id, q) { cart[id] = clamp(q); save(); render(); }
+  function remove(id) { delete cart[id]; save(); render(); announce('Quitaste ' + PRODUCTS[id].name + ' del carrito.'); }
+
+  /* Render del carrito */
+  function render() {
+    var n = count(), tot = subtotal(), sv = savings();
+    var badge = $('#cartCount');
+    badge.textContent = n; badge.hidden = n === 0;
+    $('#cartBtn').setAttribute('aria-label', 'Abrir carrito, ' + n + (n === 1 ? ' producto' : ' productos'));
+    $('#barBtn').textContent = 'Ver carrito (' + n + ') · ' + money(tot);
+    var drawerOpen = $('#drawer').classList.contains('open');
+    var showBar = n > 0 && !drawerOpen;
+    $('#bar').classList.toggle('show', showBar);
+    document.body.classList.toggle('has-bar', n > 0);
+    $('#tSub').textContent = money(tot); $('#tTot').textContent = money(tot); $('#fTot').textContent = money(tot);
+    $('#rowSave').hidden = sv <= 0; $('#tSave').textContent = money(sv);
+    $('#goCheckout').disabled = n === 0;
+    $('#cartFoot').hidden = n === 0;
+
+    var ak = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-k') : null;
+    var box = $('#lines'); box.textContent = '';
+    if (n === 0) {
+      var e = document.createElement('div'); e.className = 'empty';
+      var p = document.createElement('p'); p.textContent = 'Tu carrito está vacío.';
+      var a = document.createElement('button'); a.type = 'button'; a.className = 'btn btn-primary'; a.textContent = 'Ver las tablas';
+      a.addEventListener('click', function () { closeDrawer(); location.hash = '#tienda'; });
+      e.appendChild(p); e.appendChild(a); box.appendChild(e);
+      if (!$('#vForm').hidden) showView('vCart');
+      return;
+    }
+    Object.keys(cart).forEach(function (id) {
+      var pr = PRODUCTS[id], q = cart[id];
+      var row = document.createElement('div'); row.className = 'line';
+      var im = document.createElement('img'); im.src = pr.img; im.alt = ''; im.width = 72; im.height = 72;
+      var info = document.createElement('div');
+      var h = document.createElement('h3'); h.textContent = pr.name;
+      var u = document.createElement('div'); u.className = 'u';
+      var unit = money(pr.price) + ' c/u';
+      if (pr.old > pr.price) {
+        var prev = document.createElement('span'); prev.className = 'old'; prev.setAttribute('aria-label', 'Precio anterior ' + money(pr.old)); prev.textContent = money(pr.old);
+        u.appendChild(document.createTextNode(unit + ' · antes '));
+        u.appendChild(prev);
+        u.appendChild(document.createTextNode(' · envío gratis'));
+      } else {
+        u.textContent = unit + ' · envío gratis';
+      }
+      var r = document.createElement('div'); r.className = 'row';
+      var qty = document.createElement('div'); qty.className = 'qty'; qty.setAttribute('role', 'group'); qty.setAttribute('aria-label', 'Cantidad de ' + pr.name);
+      var m = mkBtn('−', 'Menos', function () { if (cart[id] > 1) setQty(id, cart[id] - 1); else remove(id); }); m.setAttribute('data-k', id + ':m');
+      var inp = document.createElement('input'); inp.type = 'number'; inp.min = 1; inp.max = MAX; inp.value = q; inp.setAttribute('inputmode', 'numeric'); inp.setAttribute('aria-label', 'Cantidad');
+      inp.addEventListener('change', function () { setQty(id, inp.value); });
+      var pl = mkBtn('+', 'Más', function () { setQty(id, cart[id] + 1); }); pl.setAttribute('data-k', id + ':p');
+      qty.appendChild(m); qty.appendChild(inp); qty.appendChild(pl);
+      var lt = document.createElement('span'); lt.className = 'lt'; lt.textContent = money(pr.price * q);
+      r.appendChild(qty); r.appendChild(lt);
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = 'Quitar'; rm.setAttribute('aria-label', 'Quitar ' + pr.name + ' del carrito');
+      rm.addEventListener('click', function () { remove(id); });
+      info.appendChild(h); info.appendChild(u); info.appendChild(r);
+      var lineSave = (pr.old - pr.price) * q;
+      if (lineSave > 0) {
+        var svl = document.createElement('div'); svl.className = 'lsave'; svl.textContent = 'Ahorras ' + money(lineSave);
+        info.appendChild(svl);
+      }
+      info.appendChild(rm);
+      row.appendChild(im); row.appendChild(info); box.appendChild(row);
+    });
+    if (ak) { var again = $('[data-k="' + ak + '"]', box); if (again) again.focus(); }
+  }
+  function mkBtn(txt, label, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; }
+
+  /* Tarjetas de producto */
+  $$('#productGrid .card').forEach(function (card) {
+    var id = card.getAttribute('data-id'), inp = $('input', card), btn = $('.add', card);
+    $$('[data-q]', card).forEach(function (b) {
+      b.addEventListener('click', function () { inp.value = clamp(clamp(inp.value) + parseInt(b.getAttribute('data-q'), 10)); });
+    });
+    inp.addEventListener('change', function () { inp.value = clamp(inp.value); });
+    btn.addEventListener('click', function () { flash(btn, 'Agregar al carrito'); add(id, clamp(inp.value)); inp.value = 1; });
+  });
+  function flash(btn, original) {
+    btn.textContent = 'Agregado ✓'; btn.classList.add('ok');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.textContent = original; btn.classList.remove('ok'); }, 1400);
+  }
+  $('#bothBtn').addEventListener('click', function () { flash(this, 'Llevar las dos · $120 (ahorras $130)'); add('set', 1); });
+
+  /* Cajón */
+  var lastFocus = null;
+  function showView(v) {
+    ['vCart', 'vForm', 'vDone'].forEach(function (id) { $('#' + id).hidden = id !== v; });
+    $('#drawerTitle').textContent = v === 'vForm' ? 'Tu pedido' : (v === 'vDone' ? 'Listo' : 'Tu carrito');
+    var t = v === 'vDone' ? $('#doneTitle') : $('#drawerTitle'); t.focus();
+  }
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    showView('vCart');
+    $('#drawer').classList.add('open'); $('#overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    render();
+  }
+  function closeDrawer() {
+    $('#drawer').classList.remove('open'); $('#overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    render();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('#cartBtn').addEventListener('click', openDrawer);
+  $('#barBtn').addEventListener('click', openDrawer);
+  $('#closeBtn').addEventListener('click', closeDrawer);
+  $('#overlay').addEventListener('click', closeDrawer);
+  $('#doneClose').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    var d = $('#drawer'); if (!d.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeDrawer(); return; }
+    if (e.key === 'Tab') {
+      var f = $$('button,input,a[href]', d).filter(function (el) { return !el.disabled && !el.closest('[hidden]') && el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === d)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  $('#goCheckout').addEventListener('click', function () { if (count() > 0) showView('vForm'); });
+  $('#backCart').addEventListener('click', function () { showView('vCart'); });
+
+  /* Formulario (BORRADOR: no envía ni cobra) */
+  $('#orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    // TODO: conexión de pago/pedido pendiente: decisión de Katerine
+    // Aquí NO se envía nada a ningún servidor ni se cobra. Solo se muestra el mensaje de prueba.
+    showView('vDone');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
