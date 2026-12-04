@@ -30,6 +30,7 @@ body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(-
   background-image:var(--fiber);
   background-size:220px 220px;
   -webkit-font-smoothing:antialiased}
+html,body{overflow-x:hidden;overflow-x:clip}
 body.has-bar{padding-bottom:84px}
 [hidden]{display:none!important}
 img,video{max-width:100%;display:block}
@@ -246,6 +247,15 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
 
 .pay{display:grid;gap:6px}
 .pay-foot{gap:10px}
+/* Formulario: todo fluye en un solo scroll; el total y PayPal van al final, nada fijo tapa los campos */
+#orderForm{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#orderForm>.d-scroll{flex:none;overflow:visible}
+#orderForm{min-height:0;overscroll-behavior:contain}
+.drawer{height:100vh;height:100dvh;max-height:100dvh}
+.pay-btn{min-height:0;height:auto;overflow:visible}
+.btn-sim{background:none;border:1px dashed var(--suave);color:var(--suave);font:700 14px var(--sans);border-radius:12px;min-height:44px;cursor:pointer;width:100%}
+.btn-sim:hover{color:var(--vino);border-color:var(--vino)}
+#orderForm>.pay-foot{position:static;border-top:1px dashed var(--dorado);margin-top:4px}
 .pay-aviso{background:#fff3cd;border:1px solid #e3c766;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:#5b4608}
 .pay-opt{font-weight:800;font-size:16px;margin:2px 0 0}
 .pay-lab{font-size:13px;font-weight:700;color:var(--suave);margin:0}
@@ -346,10 +356,9 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 }
 .sec-sub{max-width:560px;margin:8px auto 0;text-align:center;opacity:.9}
 .card.featured{grid-column:1/-1}
-.sel-note{margin:0;font-weight:800;font-size:14px;color:var(--vino)}
 .card.single h3{font-size:21px}
 .card.single .body{padding:16px 16px 18px;gap:8px}
-.card.single .price .now{font-size:.85em}
+.card.single .price .now{font-size:31px}
 .card.single .ph img{max-height:240px}
 @media (min-width:900px){
   #productGrid{grid-template-columns:1fr 1fr!important;max-width:980px!important;margin:0 auto}
@@ -439,7 +448,6 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           <h3>Set de 2 tablas</h3>
           <div class="price"><span class="now">$135</span><span class="old" aria-label="Precio por separado $184">$184</span><span class="save save-xl">Ahorras $49</span></div>
           <p class="uso">Mediana + grande: una para cada cosa.</p>
-          <p class="sel-note">✓ Ya viene seleccionado en tu carrito</p>
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
             <div class="qty" role="group" aria-label="Cantidad de Set de 2 tablas">
@@ -779,6 +787,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           <div class="pay-btn" id="ppCard" role="region" aria-labelledby="labCard"></div>
           <p class="pay-fail" id="ppFail" hidden>No se pudieron cargar los botones de pago de prueba. Revisa tu conexión e inténtalo de nuevo. En esta vista previa no se cobra nada.</p>
         </div>
+        <button class="btn-sim" type="button" id="btnSimular" hidden>Simular pedido (prueba, no cobra)</button>
         <button class="btn btn-ghost btn-block" type="submit" id="btnSinPago" hidden>Continuar sin pago (solo prueba)</button>
       </div>
     </form>
@@ -817,12 +826,11 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     var out = {};
     try {
       var stored = localStorage.getItem(KEY);
-      if (stored === null) return { set: 1 }; /* primera visita: el set viene preseleccionado */
       var raw = JSON.parse(stored || '{}');
       Object.keys(PRODUCTS).forEach(function (id) {
         if (raw && raw[id]) out[id] = clamp(raw[id]);
       });
-    } catch (e) { out = { set: 1 }; }
+    } catch (e) { out = {}; }
     return out;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* sin almacenamiento: el carrito vive solo en esta visita */ } }
@@ -1129,7 +1137,29 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   }, true);
 
   /* PayPal JS SDK — sandbox de demostración, sin secretos */
+  var MODO_PRUEBA = true; /* vista previa: muestra «Simular pedido» y no cobra */
   var ppRenderedFor = null;
+  /* Éxito del pedido: lo usan onApprove (pago real) y «Simular pedido» (prueba) */
+  function pedidoExitoso() { showView('vDone'); }
+  (function () {
+    var sim = $('#btnSimular'); if (!sim) return;
+    sim.hidden = !MODO_PRUEBA;
+    sim.addEventListener('click', function () { if (!MODO_PRUEBA) return; if (!validateAndShow()) return; pedidoExitoso(); });
+  })();
+  function fv(n) { var e = document.querySelector('#orderForm [name="' + n + '"]'); return e ? String(e.value || '').trim() : ''; }
+  function paypalPayer() {
+    var full = fv('nombre').split(/\s+/).filter(Boolean);
+    var payer = {};
+    if (fv('correo')) payer.email_address = fv('correo');
+    if (full.length) payer.name = { given_name: full[0], surname: full.slice(1).join(' ') || full[0] };
+    var tel = fv('telefono').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    if (tel.length === 10) payer.phone = { phone_type: 'MOBILE', phone_number: { national_number: tel } };
+    if (fv('direccion')) payer.address = {
+      address_line_1: fv('direccion'), address_line_2: fv('apto') || undefined,
+      admin_area_2: fv('ciudad'), admin_area_1: (fv('estado').length === 2 ? fv('estado').toUpperCase() : (fv('estado').toLowerCase() === 'california' ? 'CA' : undefined)), postal_code: fv('zip'), country_code: 'US'
+    };
+    return payer;
+  }
   function payAmount() { return (Math.round(subtotal() * 100) / 100).toFixed(2); }
   function formOk() { return validateAndShow(); }
   function loadPayPalSdk(done) {
@@ -1153,6 +1183,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   function paypalOrder() {
     return {
       intent: 'CAPTURE',
+      payer: paypalPayer(),
       purchase_units: [{
         description: 'Kalud — tablas de bambú (vista previa, no se cobra)',
         amount: { currency_code: 'USD', value: payAmount() }
@@ -1190,9 +1221,9 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
         onApprove: function (data, actions) {
           /* Sandbox de demostración: aunque la captura falle, no se cobra nada real. */
           return actions.order.capture().then(function () {
-            showView('vDone');
+            pedidoExitoso();
           }).catch(function () {
-            showView('vDone');
+            pedidoExitoso();
           });
         },
         onCancel: function () {},
