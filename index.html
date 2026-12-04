@@ -287,6 +287,10 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
 .fld label{display:block;font-weight:800;font-size:15px;margin-bottom:4px}
 .fld input{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid #d9ccb8;background:#fff;font:600 16px var(--sans);color:var(--texto)}
 .fld input:focus{outline:3px solid rgba(123,42,55,.35);border-color:var(--vino)}
+.fld-msg{margin:6px 2px 0;font-size:13px;font-weight:700;line-height:1.35;color:var(--suave)}
+.fld.invalid input{border-color:var(--vino);background:#fbf3f3}
+.fld.invalid input:focus{outline:3px solid rgba(123,42,55,.35);border-color:var(--vino)}
+.fld.invalid .fld-msg{color:var(--vino)}
 .fld2{display:grid;grid-template-columns:1fr 84px 110px;gap:10px}
 .aviso{background:rgba(201,163,91,.18);border:1px solid rgba(201,163,91,.6);border-radius:14px;padding:12px 14px;font-size:15px}
 .test{background:#fff3cd;border:1px solid #e3c766;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;color:#5b4608}
@@ -681,15 +685,43 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
         <button class="rm" type="button" id="backCart" style="justify-self:start">← Volver al carrito</button>
         <h3 style="font-size:24px">Tus datos</h3>
         <div class="test">Modo de prueba: por ahora este formulario no envía ni cobra nada.</div>
-        <div class="fld"><label for="f-nombre">Nombre completo</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
-        <div class="fld"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required minlength="7"></div>
-        <div class="fld"><label for="f-dir">Dirección</label><input id="f-dir" name="direccion" autocomplete="street-address" required></div>
-        <div class="fld2">
-          <div class="fld"><label for="f-ciudad">Ciudad</label><input id="f-ciudad" name="ciudad" autocomplete="address-level2" required></div>
-          <div class="fld"><label for="f-estado">Estado</label><input id="f-estado" name="estado" autocomplete="address-level1" required maxlength="20"></div>
-          <div class="fld zip"><label for="f-zip">ZIP</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10"></div>
+        <div class="fld" id="fld-nombre">
+          <label for="f-nombre">Nombre completo</label>
+          <input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="msg-nombre" aria-invalid="false">
+          <p class="fld-msg" id="msg-nombre">Escribe tu nombre y apellido.</p>
         </div>
-        <div class="fld"><label for="f-correo">Correo electrónico</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></div>
+        <div class="fld" id="fld-tel">
+          <label for="f-tel">Teléfono</label>
+          <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="msg-tel" aria-invalid="false">
+          <p class="fld-msg" id="msg-tel" hidden></p>
+        </div>
+        <div class="fld" id="fld-dir">
+          <label for="f-dir">Dirección</label>
+          <input id="f-dir" name="direccion" autocomplete="street-address" required aria-describedby="msg-dir" aria-invalid="false">
+          <p class="fld-msg" id="msg-dir" hidden></p>
+        </div>
+        <div class="fld2">
+          <div class="fld" id="fld-ciudad">
+            <label for="f-ciudad">Ciudad</label>
+            <input id="f-ciudad" name="ciudad" autocomplete="address-level2" required aria-describedby="msg-ciudad" aria-invalid="false">
+            <p class="fld-msg" id="msg-ciudad" hidden></p>
+          </div>
+          <div class="fld" id="fld-estado">
+            <label for="f-estado">Estado</label>
+            <input id="f-estado" name="estado" autocomplete="address-level1" required maxlength="20" aria-describedby="msg-estado" aria-invalid="false">
+            <p class="fld-msg" id="msg-estado" hidden></p>
+          </div>
+          <div class="fld zip" id="fld-zip">
+            <label for="f-zip">ZIP</label>
+            <input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required maxlength="10" aria-describedby="msg-zip" aria-invalid="false">
+            <p class="fld-msg" id="msg-zip" hidden></p>
+          </div>
+        </div>
+        <div class="fld" id="fld-correo">
+          <label for="f-correo">Correo electrónico</label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" aria-describedby="msg-correo" aria-invalid="false">
+          <p class="fld-msg" id="msg-correo" hidden></p>
+        </div>
         <p class="aviso">Siguiente paso: después de tu pedido te llegará un correo por DocuSign para activar tu garantía. Revísalo desde tu celular.</p>
       </div>
       <div class="d-foot pay-foot">
@@ -703,7 +735,7 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
           <div class="pay-btn" id="ppCard" role="region" aria-labelledby="labCard"></div>
           <p class="pay-fail" id="ppFail" hidden>No se pudieron cargar los botones de pago de prueba. Revisa tu conexión e inténtalo de nuevo. En esta vista previa no se cobra nada.</p>
         </div>
-        <button class="btn btn-ghost btn-block" type="submit" id="btnSinPago">Continuar sin pago (solo prueba)</button>
+        <button class="btn btn-ghost btn-block" type="submit" id="btnSinPago" hidden>Continuar sin pago (solo prueba)</button>
       </div>
     </form>
   </div>
@@ -883,23 +915,140 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   $('#goCheckout').addEventListener('click', function () { if (count() > 0) showView('vForm'); });
   $('#backCart').addEventListener('click', function () { showView('vCart'); });
 
-  /* Formulario: datos de envío. El cobro de prueba va por botones PayPal sandbox (client-id=sb, sin claves reales). */
+  /* Validación del pedido: nombre y apellido, teléfono de 10 dígitos y el resto de datos. */
+  var formTouched = false;
+  var FIELD_MSGS = {
+    nombre: 'Escribe tu nombre y apellido.',
+    telefono: 'Escribe un teléfono de EE.UU. de 10 dígitos.',
+    direccion: 'Escribe tu dirección.',
+    ciudad: 'Escribe tu ciudad.',
+    estado: 'Escribe tu estado.',
+    zip: 'Escribe un ZIP de 5 dígitos.',
+    correo: 'Escribe un correo electrónico válido.'
+  };
+  function val(el) { return (el && el.value ? el.value : '').replace(/^\s+|\s+$/g, ''); }
+  function countLetters(word) {
+    var n = 0, i, ch, code;
+    word = String(word || '');
+    for (i = 0; i < word.length; i++) {
+      ch = word.charAt(i);
+      if (/\d/.test(ch) || /\s/.test(ch)) continue;
+      if (/[A-Za-zÁÉÍÓÚÜáéíóúüÑñ]/.test(ch)) { n++; continue; }
+      code = word.charCodeAt(i);
+      /* Otras letras (p. ej. combinaciones Unicode) que no sean signos */
+      if (code > 127 && ch.toLowerCase() !== ch.toUpperCase()) n++;
+    }
+    return n;
+  }
+  function nombreOk(v) {
+    var parts = val({ value: v }).split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return false;
+    return parts.every(function (w) { return countLetters(w) >= 2; });
+  }
+  function phoneDigits(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    return d;
+  }
+  function telefonoOk(v) { return phoneDigits(v).length === 10; }
+  function textoOk(v, min) { return val({ value: v }).length >= (min || 1); }
+  function zipOk(v) { return /^\d{5}(-\d{4})?$/.test(val({ value: v })); }
+  function correoOk(v) {
+    var t = val({ value: v });
+    if (!t) return true; /* el correo es opcional; si se escribe, debe ser válido */
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
+  }
+  function fieldOk(name, value) {
+    if (name === 'nombre') return nombreOk(value);
+    if (name === 'telefono') return telefonoOk(value);
+    if (name === 'direccion') return textoOk(value, 3);
+    if (name === 'ciudad') return textoOk(value, 2);
+    if (name === 'estado') return textoOk(value, 2);
+    if (name === 'zip') return zipOk(value);
+    if (name === 'correo') return correoOk(value);
+    return true;
+  }
+  function setFieldState(input, ok, showMsg) {
+    if (!input) return;
+    var wrap = input.closest ? input.closest('.fld') : input.parentNode;
+    var msg = wrap ? wrap.querySelector('.fld-msg') : null;
+    var name = input.name;
+    if (ok) {
+      if (wrap) wrap.classList.remove('invalid');
+      input.setAttribute('aria-invalid', 'false');
+      if (msg) {
+        if (name === 'nombre') {
+          msg.hidden = false;
+          msg.textContent = FIELD_MSGS.nombre;
+        } else {
+          msg.hidden = true;
+          msg.textContent = '';
+        }
+      }
+    } else {
+      if (showMsg) {
+        if (wrap) wrap.classList.add('invalid');
+        input.setAttribute('aria-invalid', 'true');
+        if (msg) {
+          msg.hidden = false;
+          msg.textContent = FIELD_MSGS[name] || 'Revisa este dato.';
+        }
+      }
+    }
+  }
+  function eachField(fn) {
+    var f = $('#orderForm');
+    if (!f) return;
+    ['nombre', 'telefono', 'direccion', 'ciudad', 'estado', 'zip', 'correo'].forEach(function (name) {
+      var input = f.querySelector('[name="' + name + '"]');
+      if (input) fn(input, name);
+    });
+  }
+  function formValid() {
+    var ok = true;
+    eachField(function (input, name) {
+      if (!fieldOk(name, input.value)) ok = false;
+    });
+    return ok;
+  }
+  function validateAndShow() {
+    formTouched = true;
+    var first = null;
+    eachField(function (input, name) {
+      var ok = fieldOk(name, input.value);
+      setFieldState(input, ok, true);
+      if (!ok && !first) first = input;
+    });
+    if (first) {
+      var sc = $('#orderForm .d-scroll');
+      if (sc && first.scrollIntoView) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      try { first.focus(); } catch (err) {}
+      return false;
+    }
+    return true;
+  }
+  function refreshField(input) {
+    if (!input || !formTouched) return;
+    setFieldState(input, fieldOk(input.name, input.value), true);
+  }
+
   $('#orderForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = e.target;
-    if (!f.checkValidity()) { f.reportValidity(); return; }
-    // Vista previa: este botón no cobra. Los botones de PayPal/tarjeta tampoco cobran (sandbox).
+    if (!validateAndShow()) return;
+    /* Vista previa: este botón no cobra. Los botones de PayPal/tarjeta tampoco cobran (sandbox). */
     showView('vDone');
   });
+  $('#orderForm').addEventListener('input', function (e) {
+    if (e.target && e.target.name) refreshField(e.target);
+  });
+  $('#orderForm').addEventListener('blur', function (e) {
+    if (e.target && e.target.name) refreshField(e.target);
+  }, true);
 
   /* PayPal JS SDK — sandbox de demostración, sin secretos */
   var ppRenderedFor = null;
   function payAmount() { return (Math.round(subtotal() * 100) / 100).toFixed(2); }
-  function formOk() {
-    var f = $('#orderForm');
-    if (!f.checkValidity()) { f.reportValidity(); return false; }
-    return true;
-  }
+  function formOk() { return validateAndShow(); }
   function loadPayPalSdk(done) {
     if (window.paypal && window.paypal.Buttons) { done(true); return; }
     if (window.__ppWait) { window.__ppWait.push(done); return; }
@@ -935,8 +1084,24 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
       var btn = window.paypal.Buttons({
         fundingSource: src,
         style: { layout: 'vertical', shape: 'rect', height: 48, label: funding === 'CARD' ? 'pay' : 'paypal', color: funding === 'CARD' ? 'black' : 'gold' },
+        onInit: function (data, actions) {
+          function sync() {
+            if (formValid()) actions.enable();
+            else actions.disable();
+          }
+          sync();
+          var f = $('#orderForm');
+          if (f) {
+            f.addEventListener('input', sync);
+            f.addEventListener('change', sync);
+          }
+        },
+        onClick: function (data, actions) {
+          if (!validateAndShow()) return actions.reject();
+          return actions.resolve();
+        },
         createOrder: function (data, actions) {
-          if (!formOk()) return Promise.reject(new Error('completa tus datos'));
+          if (!validateAndShow()) return Promise.reject(new Error('completa tus datos'));
           return actions.order.create(paypalOrder());
         },
         onApprove: function (data, actions) {
