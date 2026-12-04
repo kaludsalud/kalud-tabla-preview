@@ -87,16 +87,16 @@ section{padding:56px 0}
 /* Hero */
 .hero{padding:26px 0 44px}
 .hero .wrap{display:grid;gap:26px}
-.hero-img{position:relative;justify-self:center;width:100%;max-width:460px}
+.hero-img{position:relative;justify-self:center;width:100%;max-width:460px;padding-right:118px;box-sizing:border-box}
 .hero-img .frame{border-radius:200px 200px 28px 28px;overflow:hidden;aspect-ratio:7/8.6;background:#d9b98d;
   box-shadow:var(--sombra),0 0 0 6px var(--marfil),0 0 0 7.5px var(--dorado)}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
-.bubble{position:absolute;background:var(--marfil);color:var(--texto);font-weight:800;font-size:15px;line-height:1.3;
-  padding:11px 16px;border-radius:18px;box-shadow:var(--sombra);border:1.5px solid var(--linea);max-width:190px}
-.bubble::after{content:"";position:absolute;width:16px;height:16px;background:var(--marfil);transform:rotate(45deg);
-  border-right:1.5px solid var(--linea);border-bottom:1.5px solid var(--linea)}
-.hero-img .bubble{right:-6px;top:15%}
-.hero-img .bubble::after{left:26px;bottom:-9px}
+.bubble{position:absolute;background:var(--marfil);color:var(--texto);font-weight:800;font-size:14px;line-height:1.3;
+  padding:10px 14px;border-radius:18px;box-shadow:var(--sombra);border:1.5px solid var(--linea);max-width:128px;z-index:2}
+.bubble::after{content:"";position:absolute;width:14px;height:14px;background:var(--marfil);transform:rotate(45deg);
+  border-left:1.5px solid var(--linea);border-bottom:1.5px solid var(--linea)}
+.hero-img .bubble{right:0;top:5%;left:auto}
+.hero-img .bubble::after{left:-7px;top:28px;bottom:auto;right:auto}
 .hero-copy{text-align:center}
 .hero h1{font-size:clamp(36px,9.5vw,60px);letter-spacing:-.01em;margin:8px 0 14px}
 .hero h1 em{font-style:italic;color:var(--vino)}
@@ -142,8 +142,8 @@ section{padding:56px 0}
 .cmp{display:grid;gap:18px;max-width:960px;margin:0 auto}
 .cmp-card{background:var(--marfil);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra-s);overflow:hidden}
 .cmp-card header{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--linea)}
-.cmp-ico{flex:none;width:52px;height:52px;border-radius:14px;background:var(--crema);color:var(--vino);display:flex;align-items:center;justify-content:center}
-.cmp-ico svg{width:30px;height:30px}
+.cmp-ico{flex:none;width:96px;height:64px;border-radius:14px;background:var(--crema);overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.cmp-ico img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .cmp-card h3{font-size:24px}
 .cmp-card header span{display:block;font-size:14px;color:var(--suave);font-weight:700}
 .cmp-card .in{padding:16px 20px 20px}
@@ -169,11 +169,11 @@ section{padding:56px 0}
 .why .sec-head h2,.why h3{color:#fff}
 .why .sec-head p{color:#ecd7c4}
 .why .eyebrow{color:var(--dorado)}
-.why-img{position:relative;justify-self:center;width:100%;max-width:340px}
+.why-img{position:relative;justify-self:center;width:100%;max-width:340px;padding-right:118px;box-sizing:border-box}
 .why-img .frame{border-radius:26px;overflow:hidden;aspect-ratio:3/3.6;box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 4px rgba(201,163,91,.7);background:#7a5a3f}
 .why-img img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-.why-img .bubble{right:-6px;top:12px;max-width:210px;font-size:16px;color:var(--texto)}
-.why-img .bubble::after{left:30px;bottom:-9px}
+.why-img .bubble{right:0;top:5%;left:auto;max-width:128px;font-size:15px;color:var(--texto)}
+.why-img .bubble::after{left:-7px;top:26px;bottom:auto;right:auto}
 .benefits{display:grid;gap:14px;list-style:none;margin:0;padding:0}
 .benefits li{display:flex;gap:16px;background:rgba(255,250,242,.09);border:1px solid rgba(255,250,242,.18);border-radius:18px;padding:16px 18px}
 .benefits .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--crema);display:flex;align-items:center;justify-content:center;color:var(--vino)}
@@ -292,12 +292,21 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
 .fld.invalid input:focus{outline:3px solid rgba(123,42,55,.35);border-color:var(--vino)}
 .fld.invalid .fld-msg{color:var(--vino)}
 .fld2{display:grid;grid-template-columns:1fr 84px 110px;gap:10px}
+fieldset.fld{border:0;margin:0;padding:0;min-width:0}
+fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;margin-bottom:6px;color:var(--texto)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice-opt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 10px;border:1.5px solid #d9ccb8;border-radius:14px;background:#fff;font:800 15px var(--sans);color:var(--texto);cursor:pointer}
+.choice-opt input{accent-color:var(--vino);width:18px;height:18px;flex:none}
+.choice-opt:has(input:checked){border-color:var(--vino);background:var(--vino-suave);color:var(--vino)}
+.fld.invalid .choice-opt{border-color:var(--vino)}
+.fld .opt-hint{font-weight:600;color:var(--suave);font-size:13px}
 .aviso{background:rgba(201,163,91,.18);border:1px solid rgba(201,163,91,.6);border-radius:14px;padding:12px 14px;font-size:15px}
 .test{background:#fff3cd;border:1px solid #e3c766;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;color:#5b4608}
 .done{text-align:center;padding:36px 10px}
 .done .tick{width:72px;height:72px;border-radius:50%;background:var(--hoja);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-.done h3{font-size:26px;margin-bottom:10px}
-.done p{color:var(--suave);margin-bottom:12px}
+.done h3{font-size:26px;margin-bottom:12px}
+.done-next{color:var(--texto);font-weight:700;font-size:17px;line-height:1.45;margin:0 0 14px}
+.done-test{color:var(--suave);font-size:13px;font-weight:600;margin:0 0 20px}
 
 /* Barra inferior móvil */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,240,230,.96);
@@ -322,7 +331,8 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   section{padding:84px 0}
   .hero{padding:48px 0 70px}
   .hero .wrap{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
-  .hero-img{order:2;max-width:500px}
+  .hero-img{order:2;max-width:500px;padding-right:0}
+  .hero-img .bubble{right:3%;top:19%;max-width:150px;font-size:16px}
   .hero-copy{text-align:left}
   .hero .lead{margin:0}
   .cta-row,.chips{justify-content:flex-start}
@@ -331,7 +341,8 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   .why .wrap{grid-template-columns:.8fr 1.2fr;align-items:center;gap:60px}
   .why .sec-head{text-align:left;margin-left:0}
   .why .orn{justify-content:flex-start}
-  .why-img{max-width:400px}
+  .why-img{max-width:440px;padding-right:64px}
+  .why-img .bubble{right:0;top:13%;max-width:150px;font-size:16px}
 }
 @media (max-width:380px){
   .fld2{grid-template-columns:1fr 1fr}.fld2 .zip{grid-column:1/-1}
@@ -480,7 +491,7 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
     <div class="cmp">
       <article class="cmp-card">
         <header>
-          <span class="cmp-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="20" height="18" rx="3"/><path d="M10 11v10"/></svg></span>
+          <span class="cmp-ico"><img src="thumb-tabla-mediana.jpg" width="640" height="250" alt="Tabla mediana de bambú Kalud"></span>
           <div><h3>Tabla mediana</h3><span>Para el día a día</span></div>
         </header>
         <div class="in">
@@ -492,7 +503,7 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
       </article>
       <article class="cmp-card">
         <header>
-          <span class="cmp-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="M7 22h18"/></svg></span>
+          <span class="cmp-ico"><img src="thumb-tabla-grande.jpg" width="640" height="251" alt="Tabla grande de bambú Kalud"></span>
           <div><h3>Tabla grande</h3><span>Para cocinar en familia</span></div>
         </header>
         <div class="in">
@@ -700,6 +711,19 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
           <input id="f-dir" name="direccion" autocomplete="street-address" required aria-describedby="msg-dir" aria-invalid="false">
           <p class="fld-msg" id="msg-dir" hidden></p>
         </div>
+        <fieldset class="fld" id="fld-vivienda">
+          <legend>Tipo de vivienda</legend>
+          <div class="choice" role="radiogroup" aria-labelledby="fld-vivienda" aria-required="true" aria-describedby="msg-vivienda">
+            <label class="choice-opt"><input type="radio" name="vivienda" value="casa"> Casa</label>
+            <label class="choice-opt"><input type="radio" name="vivienda" value="apartamento"> Apartamento</label>
+          </div>
+          <p class="fld-msg" id="msg-vivienda" hidden></p>
+        </fieldset>
+        <div class="fld" id="fld-apto">
+          <label for="f-apto">Apto, unidad o casa <span class="opt-hint" id="aptoHint">(obligatorio si es apartamento)</span></label>
+          <input id="f-apto" name="apto" autocomplete="address-line2" aria-describedby="msg-apto" aria-invalid="false">
+          <p class="fld-msg" id="msg-apto" hidden></p>
+        </div>
         <div class="fld2">
           <div class="fld" id="fld-ciudad">
             <label for="f-ciudad">Ciudad</label>
@@ -743,8 +767,9 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   <div class="d-view" id="vDone" hidden>
     <div class="d-scroll done">
       <div class="tick" aria-hidden="true">✓</div>
-      <h3 id="doneTitle" tabindex="-1">Pedido recibido (modo de prueba)</h3>
-      <p>Gracias. Esto es solo una prueba: todavía no se envió ni se cobró nada.</p>
+      <h3 id="doneTitle" tabindex="-1">¡Pedido realizado!</h3>
+      <p class="done-next">Último paso: revisa tu correo electrónico (y la carpeta de spam) para activar tu garantía.</p>
+      <p class="done-test">Vista previa: esto es solo una prueba, no se cobró nada.</p>
       <button class="btn btn-ghost" type="button" id="doneClose">Seguir viendo la tienda</button>
     </div>
   </div>
@@ -924,7 +949,9 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
     ciudad: 'Escribe tu ciudad.',
     estado: 'Escribe tu estado.',
     zip: 'Escribe un ZIP de 5 dígitos.',
-    correo: 'Escribe un correo electrónico válido.'
+    correo: 'Escribe un correo electrónico válido.',
+    vivienda: 'Elige si es casa o apartamento.',
+    apto: 'Escribe el número de apartamento o unidad.'
   };
   function val(el) { return (el && el.value ? el.value : '').replace(/^\s+|\s+$/g, ''); }
   function countLetters(word) {
@@ -966,7 +993,26 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
     if (name === 'estado') return textoOk(value, 2);
     if (name === 'zip') return zipOk(value);
     if (name === 'correo') return correoOk(value);
+    if (name === 'vivienda') return value === 'casa' || value === 'apartamento';
+    if (name === 'apto') {
+      if (viviendaVal() === 'apartamento') return textoOk(value, 1);
+      return true;
+    }
     return true;
+  }
+  function viviendaVal() {
+    var c = document.querySelector('#orderForm input[name="vivienda"]:checked');
+    return c ? c.value : '';
+  }
+  function syncAptoRule() {
+    var apt = $('#f-apto');
+    var hint = $('#aptoHint');
+    var need = viviendaVal() === 'apartamento';
+    if (apt) {
+      if (need) apt.setAttribute('required', 'required');
+      else apt.removeAttribute('required');
+    }
+    if (hint) hint.textContent = need ? '(obligatorio)' : '(obligatorio si es apartamento)';
   }
   function setFieldState(input, ok, showMsg) {
     if (!input) return;
@@ -999,25 +1045,32 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   function eachField(fn) {
     var f = $('#orderForm');
     if (!f) return;
-    ['nombre', 'telefono', 'direccion', 'ciudad', 'estado', 'zip', 'correo'].forEach(function (name) {
-      var input = f.querySelector('[name="' + name + '"]');
+    ['nombre', 'telefono', 'direccion', 'vivienda', 'apto', 'ciudad', 'estado', 'zip', 'correo'].forEach(function (name) {
+      var input = (name === 'vivienda')
+        ? (f.querySelector('[name="vivienda"]:checked') || f.querySelector('[name="vivienda"]'))
+        : f.querySelector('[name="' + name + '"]');
       if (input) fn(input, name);
     });
+  }
+  function fieldValue(input, name) {
+    if (name === 'vivienda') return viviendaVal();
+    return input ? input.value : '';
   }
   function formValid() {
     var ok = true;
     eachField(function (input, name) {
-      if (!fieldOk(name, input.value)) ok = false;
+      if (!fieldOk(name, fieldValue(input, name))) ok = false;
     });
     return ok;
   }
   function validateAndShow() {
     formTouched = true;
+    syncAptoRule();
     var first = null;
     eachField(function (input, name) {
-      var ok = fieldOk(name, input.value);
+      var ok = fieldOk(name, fieldValue(input, name));
       setFieldState(input, ok, true);
-      if (!ok && !first) first = input;
+      if (!ok && !first) first = (name === 'vivienda') ? (input.closest ? input.closest('.choice-opt') : input) : input;
     });
     if (first) {
       var sc = $('#orderForm .d-scroll');
@@ -1029,7 +1082,12 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   }
   function refreshField(input) {
     if (!input || !formTouched) return;
-    setFieldState(input, fieldOk(input.name, input.value), true);
+    if (input.name === 'vivienda') syncAptoRule();
+    setFieldState(input, fieldOk(input.name, fieldValue(input, input.name)), true);
+    if (input.name === 'vivienda') {
+      var apt = $('#f-apto');
+      if (apt) setFieldState(apt, fieldOk('apto', apt.value), true);
+    }
   }
 
   $('#orderForm').addEventListener('submit', function (e) {
@@ -1039,6 +1097,9 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
     showView('vDone');
   });
   $('#orderForm').addEventListener('input', function (e) {
+    if (e.target && e.target.name) refreshField(e.target);
+  });
+  $('#orderForm').addEventListener('change', function (e) {
     if (e.target && e.target.name) refreshField(e.target);
   });
   $('#orderForm').addEventListener('blur', function (e) {
