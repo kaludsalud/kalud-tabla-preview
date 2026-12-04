@@ -344,6 +344,24 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   .why-img{max-width:440px;padding-right:64px}
   .why-img .bubble{right:0;top:13%;max-width:150px;font-size:16px}
 }
+.sec-sub{max-width:560px;margin:8px auto 0;text-align:center;opacity:.9}
+.card.featured{grid-column:1/-1}
+.sel-note{margin:0;font-weight:800;font-size:14px;color:var(--vino)}
+.card.single h3{font-size:21px}
+.card.single .body{padding:16px 16px 18px;gap:8px}
+.card.single .price .now{font-size:.85em}
+.card.single .ph img{max-height:240px}
+@media (min-width:900px){
+  #productGrid{grid-template-columns:1fr 1fr!important;max-width:980px!important;margin:0 auto}
+  .card.featured{flex-direction:row}
+  .card.featured .ph{flex:0 0 48%;display:flex;align-items:center}
+  .card.featured .ribbon{position:absolute;top:0;left:0;right:0;z-index:2}
+  .card.featured .body{padding:56px 34px 30px;justify-content:center}
+  .card.featured h3{font-size:34px}
+  .card.featured .buy{margin-top:14px}
+  .card.single{flex-direction:row}
+  .card.single .ph{flex:0 0 40%;display:flex;align-items:center}
+}
 @media (max-width:380px){
   .fld2{grid-template-columns:1fr 1fr}.fld2 .zip{grid-column:1/-1}
   .buy{flex-wrap:wrap}.buy .btn{flex-basis:100%}
@@ -409,11 +427,32 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     <div class="sec-head">
       <span class="eyebrow">La tienda</span>
       <h2 id="h-tienda">Elige tu tabla</h2>
+      <p class="sec-sub">La opción recomendada: el set de las dos tablas. ¿Solo quieres una? Míralas abajo.</p>
       <div class="orn" aria-hidden="true"><i></i></div>
     </div>
     <div class="grid" id="productGrid">
 
-      <article class="card" data-id="pequena">
+      <article class="card featured" data-id="set">
+        <span class="ribbon">La más conveniente · Recomendada</span>
+        <div class="ph"><img src="set-dos-tablas.jpg" width="1097" height="1200" alt="Set de dos tablas de bambú Kalud, mediana y grande, con logo Kalud" loading="lazy"></div>
+        <div class="body">
+          <h3>Set de 2 tablas</h3>
+          <div class="price"><span class="now">$135</span><span class="old" aria-label="Precio por separado $184">$184</span><span class="save save-xl">Ahorras $49</span></div>
+          <p class="uso">Mediana + grande: una para cada cosa.</p>
+          <p class="sel-note">✓ Ya viene seleccionado en tu carrito</p>
+          <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Cantidad de Set de 2 tablas">
+              <button type="button" data-q="-1" aria-label="Menos">−</button>
+              <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Cantidad">
+              <button type="button" data-q="1" aria-label="Más">+</button>
+            </div>
+            <button class="btn btn-primary add" type="button">Agregar al carrito</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card single" data-id="pequena">
         <div class="ph"><img src="tabla-mediana.jpg" width="1097" height="1200" alt="Tabla de bambú mediana Kalud, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Tabla mediana</h3>
@@ -431,7 +470,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
         </div>
       </article>
 
-      <article class="card" data-id="grande">
+      <article class="card single" data-id="grande">
         <div class="ph"><img src="tabla-grande.jpg" width="1097" height="1200" alt="Tabla de bambú grande Kalud, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Tabla grande</h3>
@@ -440,25 +479,6 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
             <div class="qty" role="group" aria-label="Cantidad de Tabla grande">
-              <button type="button" data-q="-1" aria-label="Menos">−</button>
-              <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Cantidad">
-              <button type="button" data-q="1" aria-label="Más">+</button>
-            </div>
-            <button class="btn btn-primary add" type="button">Agregar al carrito</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card featured" data-id="set">
-        <span class="ribbon">La más conveniente</span>
-        <div class="ph"><img src="set-dos-tablas.jpg" width="1097" height="1200" alt="Set de dos tablas de bambú Kalud, mediana y grande, con logo Kalud" loading="lazy"></div>
-        <div class="body">
-          <h3>Set de 2 tablas</h3>
-          <div class="price"><span class="now">$135</span><span class="old" aria-label="Precio por separado $184">$184</span><span class="save save-xl">Ahorras $49</span></div>
-          <p class="uso">Mediana + grande: una para cada cosa.</p>
-          <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
-          <div class="buy">
-            <div class="qty" role="group" aria-label="Cantidad de Set de 2 tablas">
               <button type="button" data-q="-1" aria-label="Menos">−</button>
               <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Cantidad">
               <button type="button" data-q="1" aria-label="Más">+</button>
@@ -796,11 +816,13 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   function load() {
     var out = {};
     try {
-      var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+      var stored = localStorage.getItem(KEY);
+      if (stored === null) return { set: 1 }; /* primera visita: el set viene preseleccionado */
+      var raw = JSON.parse(stored || '{}');
       Object.keys(PRODUCTS).forEach(function (id) {
         if (raw && raw[id]) out[id] = clamp(raw[id]);
       });
-    } catch (e) { out = {}; }
+    } catch (e) { out = { set: 1 }; }
     return out;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* sin almacenamiento: el carrito vive solo en esta visita */ } }
