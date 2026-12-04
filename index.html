@@ -417,7 +417,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
         <div class="ph"><img src="tabla-mediana.jpg" width="1097" height="1200" alt="Tabla de bambú mediana Kalud, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Tabla mediana</h3>
-          <div class="price"><span class="now">$65</span><span class="old" aria-label="Precio anterior $100">$100</span><span class="save">Ahorras $35</span></div>
+          <div class="price"><span class="now">$85</span></div>
           <p class="uso">Para frutas, verduras y el día a día.</p>
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
@@ -435,7 +435,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
         <div class="ph"><img src="tabla-grande.jpg" width="1097" height="1200" alt="Tabla de bambú grande Kalud, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Tabla grande</h3>
-          <div class="price"><span class="now">$85</span><span class="old" aria-label="Precio anterior $150">$150</span><span class="save">Ahorras $65</span></div>
+          <div class="price"><span class="now">$99</span></div>
           <p class="uso">Para carnes, pollo y cocinar en familia.</p>
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
@@ -454,7 +454,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
         <div class="ph"><img src="set-dos-tablas.jpg" width="1097" height="1200" alt="Set de dos tablas de bambú Kalud, mediana y grande, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Set de 2 tablas</h3>
-          <div class="price"><span class="now">$120</span><span class="old" aria-label="Precio anterior $250">$250</span><span class="save save-xl">Ahorras $130</span></div>
+          <div class="price"><span class="now">$135</span><span class="old" aria-label="Precio por separado $184">$184</span><span class="save save-xl">Ahorras $49</span></div>
           <p class="uso">Mediana + grande: una para cada cosa.</p>
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
@@ -519,7 +519,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       <div class="tx">
         <h3>Lo más conveniente: llevar las dos</h3>
         <p>Una para los crudos de origen animal y otra para las frutas y verduras. Así hay menos mezcla de sabores y mejor higiene.</p>
-        <button class="btn btn-primary" type="button" id="bothBtn">Llevar las dos · $120 (ahorras $130)</button>
+        <button class="btn btn-primary" type="button" id="bothBtn">Llevar las dos · $135 (ahorras $49)</button>
       </div>
     </div>
   </div>
@@ -781,9 +781,9 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 (function () {
   'use strict';
   var PRODUCTS = {
-    pequena: { id: 'pequena', name: 'Tabla mediana', price: 65, old: 100, img: 'tabla-mediana.jpg' },
-    grande:  { id: 'grande',  name: 'Tabla grande',  price: 85, old: 150, img: 'tabla-grande.jpg' },
-    set:     { id: 'set',     name: 'Set de 2 tablas (mediana + grande)', price: 120, old: 250, img: 'set-dos-tablas.jpg' }
+    pequena: { id: 'pequena', name: 'Tabla mediana', price: 85, old: 85, img: 'tabla-mediana.jpg' },
+    grande:  { id: 'grande',  name: 'Tabla grande',  price: 99, old: 99, img: 'tabla-grande.jpg' },
+    set:     { id: 'set',     name: 'Set de 2 tablas (mediana + grande)', price: 135, old: 184, img: 'set-dos-tablas.jpg' }
   };
   var KEY = 'kalud_cart_v1';
   var MAX = 99;
@@ -899,7 +899,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     clearTimeout(btn._t);
     btn._t = setTimeout(function () { btn.textContent = original; btn.classList.remove('ok'); }, 1400);
   }
-  $('#bothBtn').addEventListener('click', function () { flash(this, 'Llevar las dos · $120 (ahorras $130)'); add('set', 1); });
+  $('#bothBtn').addEventListener('click', function () { flash(this, 'Llevar las dos · $135 (ahorras $49)'); add('set', 1); });
 
   /* Cajón */
   var lastFocus = null;
