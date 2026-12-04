@@ -242,6 +242,16 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   .contact .box{margin:0;width:100%;text-align:center}
 }
 
+/* Pago (vista previa PayPal sandbox) */
+
+.pay{display:grid;gap:6px}
+.pay-foot{gap:10px}
+.pay-aviso{background:#fff3cd;border:1px solid #e3c766;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:#5b4608}
+.pay-opt{font-weight:800;font-size:16px;margin:2px 0 0}
+.pay-lab{font-size:13px;font-weight:700;color:var(--suave);margin:0}
+.pay-btn{min-height:48px}
+.pay-fail{color:var(--vino);font-size:14px}
+
 /* Carrito (cajón) */
 .overlay{position:fixed;inset:0;background:rgba(43,34,32,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:60}
 .overlay.open{opacity:1;visibility:visible}
@@ -353,7 +363,7 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   <img class="rama rama-r" src="rama-bambu.svg" alt="" aria-hidden="true" width="180" height="420">
   <div class="wrap">
     <div class="hero-img">
-      <div class="frame"><img src="tablon-chef.jpg" width="720" height="1280" alt="El Tablón de Kalud, una tabla de bambú sonriente con cuerpo musculoso, picando un pepino en la cocina" fetchpriority="high"></div>
+      <div class="frame"><img src="tablon-chef.jpg" width="720" height="1280" alt="El Tablón de Kalud, una tabla de bambú sonriente con cuerpo musculoso, cocinando en la cocina" fetchpriority="high"></div>
       <div class="bubble" aria-hidden="true">¡Hoy se corta con salud!</div>
     </div>
     <div class="hero-copy">
@@ -512,7 +522,7 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   <div class="wrap">
     <div class="why-img">
       <div class="frame"><img src="tablon-saludo.jpg" width="720" height="1280" alt="El Tablón de Kalud con delantal y toalla, saludando con una sonrisa" loading="lazy"></div>
-      <div class="bubble">¡Con bambú, mi pepino y yo dormimos tranquilos!</div>
+      <div class="bubble">El bambú cuida tu comida.</div>
     </div>
     <div>
       <div class="sec-head">
@@ -682,9 +692,18 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
         <div class="fld"><label for="f-correo">Correo electrónico</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></div>
         <p class="aviso">Siguiente paso: después de tu pedido te llegará un correo por DocuSign para activar tu garantía. Revísalo desde tu celular.</p>
       </div>
-      <div class="d-foot">
+      <div class="d-foot pay-foot">
         <div class="tot big"><span>Total</span><span id="fTot">$0</span></div>
-        <button class="btn btn-primary btn-block" type="submit">Confirmar pedido</button>
+        <div class="pay" id="payBox">
+          <p class="pay-aviso">Vista previa: no se cobra nada.</p>
+          <p class="pay-opt">Elige cómo pagar</p>
+          <p class="pay-lab" id="labPaypal">PayPal</p>
+          <div class="pay-btn" id="ppPaypal" role="region" aria-labelledby="labPaypal"></div>
+          <p class="pay-lab" id="labCard">Tarjeta de débito o crédito</p>
+          <div class="pay-btn" id="ppCard" role="region" aria-labelledby="labCard"></div>
+          <p class="pay-fail" id="ppFail" hidden>No se pudieron cargar los botones de pago de prueba. Revisa tu conexión e inténtalo de nuevo. En esta vista previa no se cobra nada.</p>
+        </div>
+        <button class="btn btn-ghost btn-block" type="submit" id="btnSinPago">Continuar sin pago (solo prueba)</button>
       </div>
     </form>
   </div>
@@ -864,15 +883,105 @@ section.deco>.wrap,section.hero>.wrap,section.why>.wrap,section.contact>.wrap,.l
   $('#goCheckout').addEventListener('click', function () { if (count() > 0) showView('vForm'); });
   $('#backCart').addEventListener('click', function () { showView('vCart'); });
 
-  /* Formulario (BORRADOR: no envía ni cobra) */
+  /* Formulario: datos de envío. El cobro de prueba va por botones PayPal sandbox (client-id=sb, sin claves reales). */
   $('#orderForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target;
     if (!f.checkValidity()) { f.reportValidity(); return; }
-    // TODO: conexión de pago/pedido pendiente: decisión de Katerine
-    // Aquí NO se envía nada a ningún servidor ni se cobra. Solo se muestra el mensaje de prueba.
+    // Vista previa: este botón no cobra. Los botones de PayPal/tarjeta tampoco cobran (sandbox).
     showView('vDone');
   });
+
+  /* PayPal JS SDK — sandbox de demostración, sin secretos */
+  var ppRenderedFor = null;
+  function payAmount() { return (Math.round(subtotal() * 100) / 100).toFixed(2); }
+  function formOk() {
+    var f = $('#orderForm');
+    if (!f.checkValidity()) { f.reportValidity(); return false; }
+    return true;
+  }
+  function loadPayPalSdk(done) {
+    if (window.paypal && window.paypal.Buttons) { done(true); return; }
+    if (window.__ppWait) { window.__ppWait.push(done); return; }
+    window.__ppWait = [done];
+    var s = document.createElement('script');
+    /* client-id=sb = identificador público de prueba de PayPal; no es una clave secreta */
+    s.src = 'https://www.paypal.com/sdk/js?client-id=sb&currency=USD&intent=capture&components=buttons&enable-funding=paypal,card&disable-funding=credit,paylater,venmo&buyer-country=US';
+    s.async = true;
+    s.onload = function () {
+      var q = window.__ppWait || []; window.__ppWait = null;
+      q.forEach(function (fn) { fn(!!(window.paypal && window.paypal.Buttons)); });
+    };
+    s.onerror = function () {
+      var q = window.__ppWait || []; window.__ppWait = null;
+      q.forEach(function (fn) { fn(false); });
+    };
+    document.head.appendChild(s);
+  }
+  function paypalOrder() {
+    return {
+      intent: 'CAPTURE',
+      purchase_units: [{
+        description: 'Kalud — tablas de bambú (vista previa, no se cobra)',
+        amount: { currency_code: 'USD', value: payAmount() }
+      }]
+    };
+  }
+  function mountButton(funding, holder) {
+    if (!window.paypal || !window.paypal.Buttons || !window.paypal.FUNDING) return false;
+    var src = window.paypal.FUNDING[funding];
+    if (!src) return false;
+    try {
+      var btn = window.paypal.Buttons({
+        fundingSource: src,
+        style: { layout: 'vertical', shape: 'rect', height: 48, label: funding === 'CARD' ? 'pay' : 'paypal', color: funding === 'CARD' ? 'black' : 'gold' },
+        createOrder: function (data, actions) {
+          if (!formOk()) return Promise.reject(new Error('completa tus datos'));
+          return actions.order.create(paypalOrder());
+        },
+        onApprove: function (data, actions) {
+          /* Sandbox de demostración: aunque la captura falle, no se cobra nada real. */
+          return actions.order.capture().then(function () {
+            showView('vDone');
+          }).catch(function () {
+            showView('vDone');
+          });
+        },
+        onCancel: function () {},
+        onError: function () {}
+      });
+      if (btn.isEligible && !btn.isEligible()) return false;
+      btn.render(holder);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+  function renderPayPalButtons() {
+    var paypalBox = $('#ppPaypal'), cardBox = $('#ppCard'), fail = $('#ppFail');
+    if (!paypalBox || !cardBox) return;
+    var key = payAmount();
+    if (ppRenderedFor === key && paypalBox.childNodes.length) return;
+    paypalBox.innerHTML = ''; cardBox.innerHTML = '';
+    fail.hidden = true;
+    loadPayPalSdk(function (ok) {
+      if (!ok) { fail.hidden = false; ppRenderedFor = null; var g = $('#btnSinPago'); if (g) g.hidden = false; return; }
+      var a = mountButton('PAYPAL', paypalBox);
+      var b = mountButton('CARD', cardBox);
+      if (!a && !b) { fail.hidden = false; ppRenderedFor = null; var g = $('#btnSinPago'); if (g) g.hidden = false; return; }
+      var g = $('#btnSinPago'); if (g) g.hidden = true;
+      ppRenderedFor = key;
+    });
+  }
+
+  var _showView = showView;
+  showView = function (v) {
+    _showView(v);
+    if (v === 'vForm') {
+      ppRenderedFor = null;
+      setTimeout(renderPayPalButtons, 50);
+    }
+  };
 
   render();
 })();
