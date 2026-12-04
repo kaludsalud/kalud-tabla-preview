@@ -112,8 +112,10 @@ section{padding:56px 0}
 .shop{/* fondo: skin-wine */}
 .grid{display:grid;gap:24px;max-width:520px;margin:0 auto}
 .card{position:relative;background:var(--marfil);border-radius:var(--r);box-shadow:var(--sombra-s);border:1px solid var(--linea);overflow:hidden;display:flex;flex-direction:column}
-.card .ph{background:var(--marfil);line-height:0;overflow:hidden}
-.card .ph img{width:100%;height:auto;display:block;aspect-ratio:1097/1200;object-fit:contain}
+.card .ph{position:relative;background:linear-gradient(165deg,#f4eadc 0%,#e8d4bf 48%,#7b2a37 100%);line-height:0;overflow:hidden}
+.card .ph-fill{position:absolute;inset:-20%;pointer-events:none}
+.card .ph-fill img{width:100%;height:100%;object-fit:cover;filter:blur(32px) saturate(1.2) brightness(.92);transform:scale(1.15)}
+.card .ph>img{position:relative;z-index:1;width:100%;height:auto;display:block;aspect-ratio:1097/1200;object-fit:contain}
 .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:26px}
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -136,7 +138,7 @@ section{padding:56px 0}
 .qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .buy .btn{flex:1;padding:12px 14px}
 .card.featured{border:2px solid var(--vino);box-shadow:0 14px 36px rgba(123,42,55,.2)}
-.ribbon{display:block;text-align:center;background:var(--dorado);color:#3a2a10;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:0}
+.ribbon{display:block;text-align:center;background:var(--dorado);color:#3a2a10;font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:0}
 
 /* Cuál tabla necesito */
 .which{/* fondo: skin-leaf; padding unificado */}
@@ -356,10 +358,9 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 }
 .sec-sub{max-width:560px;margin:8px auto 0;text-align:center;opacity:.9}
 .card.featured{grid-column:1/-1}
-.card.single h3{font-size:21px}
-.card.single .body{padding:16px 16px 18px;gap:8px}
+.card.single h3{font-size:24px}
+.card.single .body{padding:20px 20px 22px;gap:10px}
 .card.single .price .now{font-size:31px}
-.card.single .ph img{max-height:240px}
 @media (min-width:900px){
   #productGrid{grid-template-columns:1fr 1fr!important;max-width:980px!important;margin:0 auto}
   .card.featured{flex-direction:row}
@@ -368,8 +369,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   .card.featured .body{padding:56px 34px 30px;justify-content:center}
   .card.featured h3{font-size:34px}
   .card.featured .buy{margin-top:14px}
-  .card.single{flex-direction:row}
-  .card.single .ph{flex:0 0 40%;display:flex;align-items:center}
+  .card.single .ribbon{font-size:13px}
 }
 @media (max-width:380px){
   .fld2{grid-template-columns:1fr 1fr}.fld2 .zip{grid-column:1/-1}
@@ -443,7 +443,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 
       <article class="card featured" data-id="set">
         <span class="ribbon">La más conveniente · Recomendada</span>
-        <div class="ph"><img src="set-dos-tablas.jpg" width="1097" height="1200" alt="Set de dos tablas de bambú Kalud, mediana y grande, con logo Kalud" loading="lazy"></div>
+        <div class="ph"><span class="ph-fill" aria-hidden="true"><img src="set-dos-tablas.jpg" alt=""></span><img src="set-dos-tablas.jpg" width="1097" height="1200" alt="Set de dos tablas de bambú Kalud, mediana y grande, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Set de 2 tablas</h3>
           <div class="price"><span class="now">$135</span><span class="old" aria-label="Precio por separado $184">$184</span><span class="save save-xl">Ahorras $49</span></div>
@@ -461,7 +461,8 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       </article>
 
       <article class="card single" data-id="pequena">
-        <div class="ph"><img src="tabla-mediana.jpg" width="1097" height="1200" alt="Tabla de bambú mediana Kalud, con logo Kalud" loading="lazy"></div>
+        <span class="ribbon">Tabla de bambú · Mediana</span>
+        <div class="ph"><span class="ph-fill" aria-hidden="true"><img src="tabla-mediana.jpg" alt=""></span><img src="tabla-mediana.jpg" width="1097" height="1200" alt="Tabla de bambú mediana Kalud, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Tabla mediana</h3>
           <div class="price"><span class="now">$85</span></div>
@@ -479,7 +480,8 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       </article>
 
       <article class="card single" data-id="grande">
-        <div class="ph"><img src="tabla-grande.jpg" width="1097" height="1200" alt="Tabla de bambú grande Kalud, con logo Kalud" loading="lazy"></div>
+        <span class="ribbon">Tabla de bambú · Grande</span>
+        <div class="ph"><span class="ph-fill" aria-hidden="true"><img src="tabla-grande.jpg" alt=""></span><img src="tabla-grande.jpg" width="1097" height="1200" alt="Tabla de bambú grande Kalud, con logo Kalud" loading="lazy"></div>
         <div class="body">
           <h3>Tabla grande</h3>
           <div class="price"><span class="now">$99</span></div>
@@ -1123,8 +1125,9 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   $('#orderForm').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validateAndShow()) return;
-    /* Vista previa: este botón no cobra. Los botones de PayPal/tarjeta tampoco cobran (sandbox). */
-    showView('vDone');
+    /* En prueba, este envío no cobra; en vivo solo se cierra el pedido tras PayPal. */
+    if (!MODO_PRUEBA) return;
+    pedidoExitoso({ metodo: 'Simulado' });
   });
   $('#orderForm').addEventListener('input', function (e) {
     if (e.target && e.target.name) refreshField(e.target);
@@ -1139,12 +1142,88 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   /* PayPal JS SDK — sandbox de demostración, sin secretos */
   var MODO_PRUEBA = true; /* vista previa: muestra «Simular pedido» y no cobra */
   var ppRenderedFor = null;
-  /* Éxito del pedido: lo usan onApprove (pago real) y «Simular pedido» (prueba) */
-  function pedidoExitoso() { showView('vDone'); }
+  /* Aviso del pedido por FormSubmit; un fallo no impide la pantalla final */
+  function splitNombre() {
+    var parts = fv('nombre').split(/\s+/).filter(Boolean);
+    return { nombre: parts[0] || '', apellido: parts.slice(1).join(' ') };
+  }
+  function direccionCompleta() {
+    var linea = fv('direccion');
+    var apt = fv('apto');
+    if (apt) linea += ', ' + apt;
+    var ciudad = fv('ciudad'), estado = fv('estado'), zip = fv('zip');
+    var cola = [ciudad, estado].filter(Boolean).join(', ');
+    if (zip) cola = cola ? (cola + ' ' + zip) : zip;
+    return cola ? (linea + ', ' + cola) : linea;
+  }
+  function viviendaEtiqueta() {
+    var v = fv('vivienda');
+    if (v === 'casa') return 'Casa';
+    if (v === 'apartamento') return 'Apartamento';
+    return v || '';
+  }
+  function productosResumen() {
+    return Object.keys(cart).filter(function (id) { return cart[id] > 0; }).map(function (id) {
+      return cart[id] + ' × ' + PRODUCTS[id].name + ' (' + money(PRODUCTS[id].price) + ' c/u)';
+    }).join('\n');
+  }
+  function fechaPedido() {
+    return new Date().toLocaleString('es-US', {
+      timeZone: 'America/Los_Angeles',
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+      hour: 'numeric', minute: '2-digit'
+    }) + ' (hora del Pacífico)';
+  }
+  function payloadPedido(info) {
+    info = info || {};
+    var nom = splitNombre();
+    var completo = (nom.nombre + ' ' + nom.apellido).trim();
+    var productos = productosResumen();
+    var tot = money(subtotal());
+    var metodo = info.metodo || 'PayPal';
+    var asunto = 'Nuevo pedido Kalud – ' + (completo || 'cliente');
+    if (MODO_PRUEBA) asunto = 'PRUEBA – ' + asunto;
+    var auto = 'Gracias por tu pedido en Kalud.\n\n'
+      + 'Resumen de tu compra:\n' + productos + '\n\n'
+      + 'Total: ' + tot + '\n\n'
+      + 'En breve recibirás un correo para autorizar tu garantía; revísalo también en spam.\n\n'
+      + 'Con cariño,\nKalud';
+    return {
+      _subject: asunto,
+      _template: 'table',
+      _captcha: 'false',
+      _autoresponse: auto,
+      nombre: nom.nombre,
+      apellido: nom.apellido,
+      email: fv('correo'),
+      'teléfono': fv('telefono'),
+      'dirección': direccionCompleta(),
+      'tipo de vivienda': viviendaEtiqueta(),
+      productos: productos,
+      total: tot,
+      'método': metodo,
+      'id de transacción': info.txnId || '',
+      'fecha/hora': fechaPedido()
+    };
+  }
+  function enviarAvisoPedido(info) {
+    try {
+      fetch('https://formsubmit.co/ajax/lunatikat.prestige@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payloadPedido(info))
+      }).catch(function () { /* el fallo no impide la pantalla final */ });
+    } catch (err) { /* igual */ }
+  }
+  /* Éxito del pedido: lo usan onApprove (pago) y «Simular pedido» (prueba) */
+  function pedidoExitoso(info) {
+    showView('vDone');
+    enviarAvisoPedido(info);
+  }
   (function () {
     var sim = $('#btnSimular'); if (!sim) return;
     sim.hidden = !MODO_PRUEBA;
-    sim.addEventListener('click', function () { if (!MODO_PRUEBA) return; if (!validateAndShow()) return; pedidoExitoso(); });
+    sim.addEventListener('click', function () { if (!MODO_PRUEBA) return; if (!validateAndShow()) return; pedidoExitoso({ metodo: 'Simulado' }); });
   })();
   function fv(n) { var e = document.querySelector('#orderForm [name="' + n + '"]'); return e ? String(e.value || '').trim() : ''; }
   function paypalPayer() {
@@ -1219,11 +1298,26 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           return actions.order.create(paypalOrder());
         },
         onApprove: function (data, actions) {
-          /* Sandbox de demostración: aunque la captura falle, no se cobra nada real. */
-          return actions.order.capture().then(function () {
-            pedidoExitoso();
+          function txnId(details) {
+            try {
+              return details.purchase_units[0].payments.captures[0].id;
+            } catch (err) {
+              return (details && details.id) || (data && data.orderID) || '';
+            }
+          }
+          return actions.order.capture().then(function (details) {
+            var ok = !details || details.status === 'COMPLETED' || details.status === 'PENDING' || !details.status;
+            if (MODO_PRUEBA || ok) pedidoExitoso({ metodo: 'PayPal', txnId: txnId(details) });
+            else {
+              var fail = $('#ppFail');
+              if (fail) { fail.hidden = false; fail.textContent = 'No se pudo completar el pago. Inténtalo de nuevo.'; }
+            }
           }).catch(function () {
-            pedidoExitoso();
+            if (MODO_PRUEBA) pedidoExitoso({ metodo: 'PayPal', txnId: (data && data.orderID) || '' });
+            else {
+              var fail = $('#ppFail');
+              if (fail) { fail.hidden = false; fail.textContent = 'No se pudo completar el pago. Inténtalo de nuevo.'; }
+            }
           });
         },
         onCancel: function () {},
