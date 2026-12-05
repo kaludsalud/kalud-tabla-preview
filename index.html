@@ -128,6 +128,8 @@ section{padding:56px 0}
 .lsave{color:var(--hoja);font-weight:800;font-size:14px;margin-top:2px}
 
 .card .uso{color:var(--suave)}
+.medidas{margin:0;color:var(--texto);font-size:14px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.medidas .lab{font-weight:800;color:var(--vino)}
 .ship{display:inline-flex;align-items:center;gap:6px;color:var(--hoja);font-weight:800;font-size:15px}
 .ship svg{width:18px;height:18px}
 .buy{margin-top:auto;display:flex;gap:12px;align-items:stretch;padding-top:6px}
@@ -455,6 +457,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           <h3>Set de 2 tablas</h3>
           <div class="price"><span class="now">$135</span><span class="old" aria-label="Precio por separado $184">$184</span><span class="save save-xl">Ahorras $49</span></div>
           <p class="uso">Mediana + grande: una para cada cosa.</p>
+          <p class="medidas"><span class="lab">Medidas:</span> mediana 14" × 11" (35.5 × 27.9 cm); grande 18" × 12" (45.7 × 30.4 cm)</p>
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
             <div class="qty" role="group" aria-label="Cantidad de Set de 2 tablas">
@@ -474,6 +477,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           <h3>Tabla mediana</h3>
           <div class="price"><span class="now">$85</span></div>
           <p class="uso">Para frutas, verduras y el día a día.</p>
+          <p class="medidas"><span class="lab">Medidas:</span> 14" × 11" (35.5 × 27.9 cm)</p>
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
             <div class="qty" role="group" aria-label="Cantidad de Tabla mediana">
@@ -493,6 +497,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           <h3>Tabla grande</h3>
           <div class="price"><span class="now">$99</span></div>
           <p class="uso">Para carnes, pollo y cocinar en familia.</p>
+          <p class="medidas"><span class="lab">Medidas:</span> 18" × 12" (45.7 × 30.4 cm)</p>
           <span class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envío gratis</span>
           <div class="buy">
             <div class="qty" role="group" aria-label="Cantidad de Tabla grande">
@@ -732,14 +737,13 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       <div class="d-scroll form">
         <button class="rm" type="button" id="backCart" style="justify-self:start">← Volver al carrito</button>
         <h3 style="font-size:24px">Tus datos</h3>
-        <div class="test">Modo de prueba: por ahora este formulario no envía ni cobra nada.</div>
         <div class="fld" id="fld-nombre">
           <label for="f-nombre">Nombre completo</label>
           <input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="msg-nombre" aria-invalid="false">
           <p class="fld-msg" id="msg-nombre">Escribe tu nombre y apellido.</p>
         </div>
         <div class="fld" id="fld-tel">
-          <label for="f-tel">Teléfono</label>
+          <label for="f-tel">Teléfono celular</label>
           <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="msg-tel" aria-invalid="false">
           <p class="fld-msg" id="msg-tel" hidden></p>
         </div>
@@ -788,16 +792,13 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       <div class="d-foot pay-foot">
         <div class="tot big"><span>Total</span><span id="fTot">$0</span></div>
         <div class="pay" id="payBox">
-          <p class="pay-aviso">Vista previa: no se cobra nada.</p>
           <p class="pay-opt">Elige cómo pagar</p>
           <p class="pay-lab" id="labPaypal">PayPal</p>
           <div class="pay-btn" id="ppPaypal" role="region" aria-labelledby="labPaypal"></div>
           <p class="pay-lab" id="labCard">Tarjeta de débito o crédito</p>
           <div class="pay-btn" id="ppCard" role="region" aria-labelledby="labCard"></div>
-          <p class="pay-fail" id="ppFail" hidden>No se pudieron cargar los botones de pago de prueba. Revisa tu conexión e inténtalo de nuevo. En esta vista previa no se cobra nada.</p>
+          <p class="pay-fail" id="ppFail" hidden>No se pudieron cargar los botones de pago. Revisa tu conexión e inténtalo de nuevo.</p>
         </div>
-        <button class="btn-sim" type="button" id="btnSimular" hidden>Simular pedido (prueba, no cobra)</button>
-        <button class="btn btn-ghost btn-block" type="submit" id="btnSinPago" hidden>Continuar sin pago (solo prueba)</button>
       </div>
     </form>
   </div>
@@ -813,7 +814,6 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
         <p>Te llegará un correo a nombre de RoyalOne para que firmes y autorices tu garantía.</p>
         <p>Si no lo firmas, no podemos activar tu garantía.</p>
       </div>
-      <p class="done-test">Vista previa: esto es solo una prueba, no se cobró nada.</p>
       <button class="btn btn-ghost" type="button" id="doneClose">Seguir viendo la tienda</button>
     </div>
   </div>
@@ -1152,8 +1152,8 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     if (e.target && e.target.name) refreshField(e.target);
   }, true);
 
-  /* PayPal JS SDK — sandbox de demostración, sin secretos */
-  var MODO_PRUEBA = true; /* vista previa: muestra «Simular pedido» y no cobra */
+  /* PayPal JS SDK — client-id público de la cuenta live, currency USD */
+  var MODO_PRUEBA = false; /* cobro real: sin simular ni avisos de vista previa */
   var ppRenderedFor = null;
   /* Aviso del pedido por FormSubmit; un fallo no impide la pantalla final */
   function splitNombre() {
@@ -1228,7 +1228,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       }).catch(function () { /* el fallo no impide la pantalla final */ });
     } catch (err) { /* igual */ }
   }
-  /* Éxito del pedido: lo usan onApprove (pago) y «Simular pedido» (prueba) */
+  /* Éxito del pedido: lo usa onApprove tras el pago */
   function pedidoExitoso(info) {
     showView('vDone');
     enviarAvisoPedido(info);
@@ -1259,8 +1259,8 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     if (window.__ppWait) { window.__ppWait.push(done); return; }
     window.__ppWait = [done];
     var s = document.createElement('script');
-    /* client-id=sb = identificador público de prueba de PayPal; no es una clave secreta */
-    s.src = 'https://www.paypal.com/sdk/js?client-id=sb&currency=USD&intent=capture&components=buttons&enable-funding=paypal,card&disable-funding=credit,paylater,venmo&buyer-country=US';
+    /* client-id público de la aplicación live de PayPal */
+    s.src = 'https://www.paypal.com/sdk/js?client-id=BAABHukTWETsCLWQLib1jmd4ztuJ_eeilnvdvo22RKbVm-vetRvBN1MDTjs-PzDZWUvk46H7piPsgOj0dE&currency=USD&intent=capture&components=buttons&enable-funding=paypal,card&disable-funding=credit,paylater,venmo';
     s.async = true;
     s.onload = function () {
       var q = window.__ppWait || []; window.__ppWait = null;
@@ -1277,7 +1277,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       intent: 'CAPTURE',
       payer: paypalPayer(),
       purchase_units: [{
-        description: 'Kalud — tablas de bambú (vista previa, no se cobra)',
+        description: 'Kalud — tablas de bambú',
         amount: { currency_code: 'USD', value: payAmount() }
       }]
     };
