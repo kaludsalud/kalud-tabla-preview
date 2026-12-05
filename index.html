@@ -388,7 +388,6 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 </style>
 </head>
 <body>
-<!-- TODO: conexión de pago/pedido pendiente: decisión de Katerine (el formulario del carrito NO envía ni cobra nada todavía) -->
 <noscript><p style="margin:0;padding:12px;background:#fff3cd;text-align:center">Activa JavaScript para usar el carrito.</p></noscript>
 
 <div class="topbar" role="note">Envío gratis <span aria-hidden="true">·</span> 2 años de garantía</div>
@@ -668,6 +667,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     <div class="faq-list">
       <details><summary>¿El envío tiene costo?</summary><div class="ans">No. El envío es gratis.</div></details>
       <details><summary>¿Qué garantía tienen las tablas?</summary><div class="ans">Tienen 2 años de garantía. La activas firmándola desde tu celular; toma menos de un minuto.</div></details>
+      <details><summary>¿Se cobran impuestos?</summary><div class="ans">Sí. Al total se le suma un 5% de impuestos estimados. Lo ves antes de pagar.</div></details>
       <details><summary>¿Cuánto tarda en llegar mi pedido?</summary><div class="ans">Entre 5 y 10 días hábiles, y recibes un número de rastreo.</div></details>
       <details><summary>¿Qué correo me va a llegar?</summary><div class="ans">Te llega un correo por DocuSign para activar tu garantía y confirmar tu envío. Lo explicamos en el paso 2 de «Tu pedido en 4 pasos».</div></details>
       <details><summary>¿Cómo los contacto?</summary><div class="ans">Escríbenos a <a href="mailto:kaludsalud@gmail.com">kaludsalud@gmail.com</a>.</div></details>
@@ -680,6 +680,25 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   </svg>
 </div>
 
+
+<!-- POLÍTICAS -->
+<section class="faq skin-cream" id="politicas" aria-labelledby="h-pol">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Información</span>
+      <h2 id="h-pol">Políticas</h2>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="faq-list">
+      <details id="envio"><summary>Envío</summary><div class="ans"><p>El envío es totalmente gratis a cualquier dirección dentro de Estados Unidos.</p><p>Tu pedido llega en 5 a 10 días hábiles después de que actives tu garantía con el correo que te enviamos.</p><p>Cuando tu pedido salga, te llega por correo electrónico el número de rastreo para que sigas tu paquete.</p><p>Si vives en apartamento, asegúrate de poner el número de apartamento para que tu pedido llegue sin problemas.</p><p>Por ahora solo hacemos envíos dentro de Estados Unidos.</p></div></details>
+      <details id="garantia"><summary>Garantía</summary><div class="ans"><p>Tus tablas incluyen 2 años de garantía contra defectos de fábrica, totalmente gratis.</p><p>Para activarla, después de tu pedido te llega un correo a nombre de Royal One, por DocuSign. Solo revisas tus datos y lo firmas desde tu celular; toma menos de un minuto.</p><p>La garantía cubre defectos de material y de fabricación. No cubre el desgaste normal por el uso, cortes, golpes, quemaduras ni daños por no seguir los cuidados de la tabla.</p><p>Si tienes algún problema con tu tabla, escríbenos a kaludsalud@gmail.com con tu nombre y una foto, y te ayudamos.</p></div></details>
+      <details id="danos"><summary>Si tu tabla llega dañada</summary><div class="ans"><p>Revisa tu tabla apenas la recibas.</p><p>Si llega rota, rajada o golpeada por el envío, escríbenos el mismo día que te llega a kaludsalud@gmail.com con tu nombre y una foto de la tabla, y nos encargamos de cambiártela.</p><p>Los daños de envío solo se aceptan si se reportan el mismo día en que recibes tu pedido. Los defectos de fábrica que aparezcan después siguen cubiertos por tu garantía de 2 años.</p></div></details>
+      <details id="cancelaciones-y-devoluciones"><summary>Cancelaciones y devoluciones</summary><div class="ans"><p>Tienes 10 días para cancelar tu pedido, contados desde el día en que haces tu pedido (no desde el día en que te llega).</p><p>Solo se puede cancelar si no has abierto la caja ni usado la tabla.</p><p>Para cancelar, escríbenos a kaludsalud@gmail.com con tu nombre y el correo que usaste en tu pedido.</p></div></details>
+      <details id="pagos"><summary>Pagos</summary><div class="ans"><p>Puedes pagar con PayPal o con tarjeta de débito o crédito.</p><p>Los pagos se procesan de forma segura por PayPal. No necesitas tener cuenta de PayPal para pagar con tarjeta.</p><p>Nosotros no vemos ni guardamos los datos de tu tarjeta.</p><p>Todos los precios están en dólares e incluyen el envío. Al total se le suma un 5% de impuestos estimados, que ves antes de pagar.</p></div></details>
+      <details id="privacidad"><summary>Privacidad</summary><div class="ans"><p>Usamos tu nombre, teléfono, dirección y correo electrónico solo para procesar tu pedido, enviarlo y activar tu garantía.</p><p>No vendemos ni compartimos tus datos con nadie para publicidad.</p><p>Si quieres que borremos tus datos, escríbenos a kaludsalud@gmail.com.</p></div></details>
+    </div>
+  </div>
+</section>
 
 <!-- 9. CONTACTO -->
 <section class="contact skin-cream deco" id="contacto" aria-labelledby="h-contacto">
@@ -704,9 +723,8 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 
 <footer>
   <div class="wrap">
-    <!-- TODO: páginas de políticas sin contenido todavía (Envío, Garantía, Cancelaciones y devoluciones, Pagos, Privacidad). Redactar con Katerine antes de publicar. -->
     <nav aria-label="Información">
-      <a href="#envio">Envío</a><a href="#garantia">Garantía</a><a href="#cancelaciones-y-devoluciones">Cancelaciones y devoluciones</a><a href="#pagos">Pagos</a><a href="#privacidad">Privacidad</a>
+      <a href="#envio">Envío</a><a href="#garantia">Garantía</a><a href="#danos">Si llega dañada</a><a href="#cancelaciones-y-devoluciones">Cancelaciones y devoluciones</a><a href="#pagos">Pagos</a><a href="#privacidad">Privacidad</a>
     </nav>
     <small>© Kalud · Cocina saludable</small>
   </div>
@@ -726,13 +744,13 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       <div class="tot"><span>Subtotal</span><span id="tSub">$0</span></div>
       <div class="tot" id="rowSave" hidden><span>Ahorras</span><span class="s" id="tSave">$0</span></div>
       <div class="tot"><span>Envío</span><span class="g">gratis</span></div>
+      <div class="tot"><span>Impuestos estimados (5%)</span><span id="tTax">$0</span></div>
       <div class="tot big"><span>Total</span><span id="tTot">$0</span></div>
       <button class="btn btn-primary btn-block" type="button" id="goCheckout">Continuar con mi pedido</button>
     </div>
   </div>
 
   <div class="d-view" id="vForm" hidden>
-    <!-- TODO: conexión de pago/pedido pendiente: decisión de Katerine -->
     <form class="d-view" id="orderForm" novalidate>
       <div class="d-scroll form">
         <button class="rm" type="button" id="backCart" style="justify-self:start">← Volver al carrito</button>
@@ -783,13 +801,16 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           </div>
         </div>
         <div class="fld" id="fld-correo">
-          <label for="f-correo">Correo electrónico</label>
-          <input id="f-correo" name="correo" type="email" autocomplete="email" aria-describedby="msg-correo" aria-invalid="false">
+          <label for="f-correo">Correo electrónico <span class="opt-hint">(aquí te llega tu garantía)</span></label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="msg-correo" aria-invalid="false">
           <p class="fld-msg" id="msg-correo" hidden></p>
         </div>
-        <p class="aviso">Siguiente paso: después de tu pedido te llegará un correo por DocuSign para activar tu garantía. Revísalo desde tu celular.</p>
+        <p class="aviso">Siguiente paso: después de tu pedido te llegará un correo a nombre de Royal One, por DocuSign, para activar tu garantía. Revísalo desde tu celular.</p>
       </div>
       <div class="d-foot pay-foot">
+        <div class="tot"><span>Subtotal</span><span id="fSub">$0</span></div>
+        <div class="tot"><span>Envío</span><span class="g">gratis</span></div>
+        <div class="tot"><span>Impuestos estimados (5%)</span><span id="fTax">$0</span></div>
         <div class="tot big"><span>Total</span><span id="fTot">$0</span></div>
         <div class="pay" id="payBox">
           <p class="pay-opt">Elige cómo pagar</p>
@@ -811,7 +832,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
         <div class="alerta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></div>
         <h4><span>Último paso</span>Autoriza tu garantía</h4>
         <p>Revisa tu correo electrónico ahora (y la carpeta de spam).</p>
-        <p>Te llegará un correo a nombre de RoyalOne para que firmes y autorices tu garantía.</p>
+        <p>Te llegará un correo a nombre de Royal One, por DocuSign, para que firmes y autorices tu garantía.</p>
         <p>Si no lo firmas, no podemos activar tu garantía.</p>
       </div>
       <button class="btn btn-ghost" type="button" id="doneClose">Seguir viendo la tienda</button>
@@ -833,7 +854,10 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   var MAX = 99;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var money = function (n) { return '$' + (Math.round(n * 100) / 100).toString(); };
+  var money = function (n) { n = Math.round(n * 100) / 100; return '$' + (n % 1 ? n.toFixed(2) : String(n)); };
+  var TAX_RATE = 0.05; /* impuestos estimados: 5% fijo para todos los estados */
+  function taxAmount() { return Math.round(subtotal() * TAX_RATE * 100) / 100; }
+  function grandTotal() { return Math.round((subtotal() + taxAmount()) * 100) / 100; }
   var clamp = function (v) { v = parseInt(v, 10); if (isNaN(v) || v < 1) v = 1; return v > MAX ? MAX : v; };
 
   var cart = load();
@@ -874,7 +898,9 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     var showBar = n > 0 && !drawerOpen;
     $('#bar').classList.toggle('show', showBar);
     document.body.classList.toggle('has-bar', n > 0);
-    $('#tSub').textContent = money(tot); $('#tTot').textContent = money(tot); $('#fTot').textContent = money(tot);
+    var gt = grandTotal(), tx = taxAmount();
+    $('#tSub').textContent = money(tot); $('#tTax').textContent = money(tx); $('#tTot').textContent = money(gt);
+    $('#fSub').textContent = money(tot); $('#fTax').textContent = money(tx); $('#fTot').textContent = money(gt);
     $('#rowSave').hidden = sv <= 0; $('#tSave').textContent = money(sv);
     $('#goCheckout').disabled = n === 0;
     $('#cartFoot').hidden = n === 0;
@@ -992,7 +1018,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     telefono: 'Escribe un teléfono de EE.UU. de 10 dígitos.',
     direccion: 'Escribe tu dirección.',
     ciudad: 'Escribe tu ciudad.',
-    estado: 'Escribe tu estado.',
+    estado: 'Escribe tu estado, por ejemplo CA o California.',
     zip: 'Escribe un ZIP de 5 dígitos.',
     correo: 'Escribe un correo electrónico válido.',
     vivienda: 'Elige si es casa o apartamento.',
@@ -1027,7 +1053,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   function zipOk(v) { return /^\d{5}(-\d{4})?$/.test(val({ value: v })); }
   function correoOk(v) {
     var t = val({ value: v });
-    if (!t) return true; /* el correo es opcional; si se escribe, debe ser válido */
+    if (!t) return false; /* el correo es obligatorio: ahí llega el correo de la garantía */
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
   }
   function fieldOk(name, value) {
@@ -1035,7 +1061,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     if (name === 'telefono') return telefonoOk(value);
     if (name === 'direccion') return textoOk(value, 3);
     if (name === 'ciudad') return textoOk(value, 2);
-    if (name === 'estado') return textoOk(value, 2);
+    if (name === 'estado') return !!stateCode(value);
     if (name === 'zip') return zipOk(value);
     if (name === 'correo') return correoOk(value);
     if (name === 'vivienda') return value === 'casa' || value === 'apartamento';
@@ -1192,14 +1218,14 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     var nom = splitNombre();
     var completo = (nom.nombre + ' ' + nom.apellido).trim();
     var productos = productosResumen();
-    var tot = money(subtotal());
+    var tot = money(grandTotal());
     var metodo = info.metodo || 'PayPal';
     var asunto = 'Nuevo pedido Kalud – ' + (completo || 'cliente');
     if (MODO_PRUEBA) asunto = 'PRUEBA – ' + asunto;
     var auto = 'Gracias por tu pedido en Kalud.\n\n'
       + 'Resumen de tu compra:\n' + productos + '\n\n'
-      + 'Total: ' + tot + '\n\n'
-      + 'En breve recibirás un correo para autorizar tu garantía; revísalo también en spam.\n\n'
+      + 'Subtotal: ' + money(subtotal()) + '\nImpuestos estimados (5%): ' + money(taxAmount()) + '\nEnvío: gratis\nTotal: ' + tot + '\n\n'
+      + 'Último paso: en breve te llega un correo a nombre de Royal One, por DocuSign, para activar tu garantía y confirmar tus datos de envío. Revísalo también en spam y fírmalo desde tu celular.\n\n'
       + 'Con cariño,\nKalud';
     return {
       _subject: asunto,
@@ -1216,12 +1242,15 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       total: tot,
       'método': metodo,
       'id de transacción': info.txnId || '',
+      'estado del pago': info.estado || '',
+      subtotal: money(subtotal()),
+      'impuestos estimados (5%)': money(taxAmount()),
       'fecha/hora': fechaPedido()
     };
   }
   function enviarAvisoPedido(info) {
     try {
-      fetch('https://formsubmit.co/ajax/lunatikat.prestige@gmail.com', {
+      fetch('https://formsubmit.co/ajax/kaludsalud@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payloadPedido(info))
@@ -1238,6 +1267,13 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     sim.hidden = !MODO_PRUEBA;
     sim.addEventListener('click', function () { if (!MODO_PRUEBA) return; if (!validateAndShow()) return; pedidoExitoso({ metodo: 'Simulado' }); });
   })();
+  var STATES = {alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',connecticut:'CT',delaware:'DE',florida:'FL',georgia:'GA',hawaii:'HI',idaho:'ID',illinois:'IL',indiana:'IN',iowa:'IA',kansas:'KS',kentucky:'KY',louisiana:'LA',maine:'ME',maryland:'MD',massachusetts:'MA',michigan:'MI',minnesota:'MN',mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV','new hampshire':'NH','new jersey':'NJ','new mexico':'NM','new york':'NY','north carolina':'NC','north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',pennsylvania:'PA','rhode island':'RI','south carolina':'SC','south dakota':'SD',tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',virginia:'VA',washington:'WA','west virginia':'WV',wisconsin:'WI',wyoming:'WY','district of columbia':'DC','puerto rico':'PR','nueva york':'NY','nuevo mexico':'NM','nuevo méxico':'NM','carolina del norte':'NC','carolina del sur':'SC','dakota del norte':'ND','dakota del sur':'SD','nueva jersey':'NJ','luisiana':'LA','misisipi':'MS','misuri':'MO','pensilvania':'PA','tennesse':'TN','virginia occidental':'WV','hawái':'HI'};
+  function stateCode(v) {
+    var t = String(v || '').trim(); if (!t) return '';
+    var up = t.toUpperCase().replace(/\./g, '');
+    for (var k in STATES) { if (STATES[k] === up) return up; }
+    return STATES[t.toLowerCase()] || '';
+  }
   function fv(n) { var e = document.querySelector('#orderForm [name="' + n + '"]'); return e ? String(e.value || '').trim() : ''; }
   function paypalPayer() {
     var full = fv('nombre').split(/\s+/).filter(Boolean);
@@ -1248,11 +1284,11 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     if (tel.length === 10) payer.phone = { phone_type: 'MOBILE', phone_number: { national_number: tel } };
     if (fv('direccion')) payer.address = {
       address_line_1: fv('direccion'), address_line_2: fv('apto') || undefined,
-      admin_area_2: fv('ciudad'), admin_area_1: (fv('estado').length === 2 ? fv('estado').toUpperCase() : (fv('estado').toLowerCase() === 'california' ? 'CA' : undefined)), postal_code: fv('zip'), country_code: 'US'
+      admin_area_2: fv('ciudad'), admin_area_1: stateCode(fv('estado')) || undefined, postal_code: fv('zip'), country_code: 'US'
     };
     return payer;
   }
-  function payAmount() { return (Math.round(subtotal() * 100) / 100).toFixed(2); }
+  function payAmount() { return grandTotal().toFixed(2); }
   function formOk() { return validateAndShow(); }
   function loadPayPalSdk(done) {
     if (window.paypal && window.paypal.Buttons) { done(true); return; }
@@ -1273,12 +1309,32 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     document.head.appendChild(s);
   }
   function paypalOrder() {
+    var items = Object.keys(cart).filter(function (id) { return cart[id] > 0; }).map(function (id) {
+      return { name: PRODUCTS[id].name, quantity: String(cart[id]), category: 'PHYSICAL_GOODS',
+               unit_amount: { currency_code: 'USD', value: PRODUCTS[id].price.toFixed(2) } };
+    });
+    var addr = {
+      address_line_1: fv('direccion'), admin_area_2: fv('ciudad'),
+      admin_area_1: stateCode(fv('estado')), postal_code: fv('zip'), country_code: 'US'
+    };
+    if (fv('apto')) addr.address_line_2 = fv('apto');
     return {
       intent: 'CAPTURE',
       payer: paypalPayer(),
+      application_context: { brand_name: 'Kalud', shipping_preference: 'SET_PROVIDED_ADDRESS', user_action: 'PAY_NOW', locale: 'es-US' },
       purchase_units: [{
         description: 'Kalud — tablas de bambú',
-        amount: { currency_code: 'USD', value: payAmount() }
+        soft_descriptor: 'KALUD',
+        items: items,
+        amount: {
+          currency_code: 'USD', value: payAmount(),
+          breakdown: {
+            item_total: { currency_code: 'USD', value: subtotal().toFixed(2) },
+            tax_total: { currency_code: 'USD', value: taxAmount().toFixed(2) },
+            shipping: { currency_code: 'USD', value: '0.00' }
+          }
+        },
+        shipping: { name: { full_name: fv('nombre') }, address: addr }
       }]
     };
   }
@@ -1320,7 +1376,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           }
           return actions.order.capture().then(function (details) {
             var ok = !details || details.status === 'COMPLETED' || details.status === 'PENDING' || !details.status;
-            if (MODO_PRUEBA || ok) pedidoExitoso({ metodo: 'PayPal', txnId: txnId(details) });
+            if (MODO_PRUEBA || ok) pedidoExitoso({ metodo: 'PayPal', txnId: txnId(details), estado: (details && details.status) || 'SIN CONFIRMAR' });
             else {
               var fail = $('#ppFail');
               if (fail) { fail.hidden = false; fail.textContent = 'No se pudo completar el pago. Inténtalo de nuevo.'; }
@@ -1334,7 +1390,10 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
           });
         },
         onCancel: function () {},
-        onError: function () {}
+        onError: function () {
+          var fail = $('#ppFail');
+          if (fail) { fail.hidden = false; fail.textContent = 'Hubo un problema con el pago. Revisa tus datos e inténtalo de nuevo, o escríbenos a kaludsalud@gmail.com.'; }
+        }
       });
       if (btn.isEligible && !btn.isEligible()) return false;
       btn.render(holder);
@@ -1371,6 +1430,10 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 
   render();
 })();
+</script>
+<script>
+(function(){function openHash(){var h=location.hash.slice(1);if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'});}}
+window.addEventListener('hashchange',openHash);openHash();})();
 </script>
 </body>
 </html>
