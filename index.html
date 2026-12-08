@@ -386,6 +386,18 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel (KALUD JUEGOS) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4594300400782142');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Tablas de bambú Kalud',content_type:'product',currency:'USD',value:99});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4594300400782142&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <noscript><p style="margin:0;padding:12px;background:#fff3cd;text-align:center">Activa JavaScript para usar el carrito.</p></noscript>
@@ -883,6 +895,13 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
     save(); render();
     var b = $('#cartCount'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
     announce('Agregado al carrito: ' + q + ' × ' + PRODUCTS[id].name + '. Total ' + money(subtotal()) + '.');
+    px('AddToCart', { content_ids: [id], content_name: PRODUCTS[id].name, content_type: 'product', currency: 'USD', value: PRODUCTS[id].price * q });
+  }
+  /* Eventos del píxel de Meta: un fallo nunca frena el carrito ni el pago */
+  function px(ev, data) { try { if (window.fbq) window.fbq('track', ev, data); } catch (e) {} }
+  function pxContenido() {
+    var ids = Object.keys(cart).filter(function (k) { return cart[k] > 0; });
+    return { content_ids: ids, content_type: 'product', num_items: count(), currency: 'USD', value: Math.round(subtotal() * 100) / 100 };
   }
   function setQty(id, q) { cart[id] = clamp(q); save(); render(); }
   function remove(id) { delete cart[id]; save(); render(); announce('Quitaste ' + PRODUCTS[id].name + ' del carrito.'); }
@@ -1008,7 +1027,7 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  $('#goCheckout').addEventListener('click', function () { if (count() > 0) showView('vForm'); });
+  $('#goCheckout').addEventListener('click', function () { if (count() > 0) { px('InitiateCheckout', pxContenido()); showView('vForm'); } });
   $('#backCart').addEventListener('click', function () { showView('vCart'); });
 
   /* Validación del pedido: nombre y apellido, teléfono de 10 dígitos y el resto de datos. */
@@ -1259,6 +1278,10 @@ fieldset.fld legend, .fld .leg{display:block;font-weight:800;font-size:15px;marg
   }
   /* Éxito del pedido: lo usa onApprove tras el pago */
   function pedidoExitoso(info) {
+    if (!MODO_PRUEBA && info && info.metodo !== 'Simulado') {
+      var d = pxContenido();
+      try { if (window.fbq) window.fbq('track', 'Purchase', d, { eventID: 'pedido-' + (info.txnId || Date.now()) }); } catch (e) {}
+    }
     showView('vDone');
     enviarAvisoPedido(info);
   }
